@@ -4,6 +4,7 @@
 |---|---|
 | neptune | Open/attach NEPTUNE for the current project; use Projects when launched from home |
 | neptune --version | Show the updated build name |
+| neptune doctor | On Windows, show where WezTerm launches from, identify running WezTerm console hosts, and check their files against the mouse-tested runtime |
 | proj | Go to Projects |
 | pwd / ls / cd folder / cd .. | Navigate |
 | codex | Start Codex with native behavior; use codex resume for existing sessions |

@@ -4,6 +4,10 @@ foreach ($runtime in @('codex','python-3.13.18')) {
     $bin = Join-Path $HOME ".local/share/neptune/runtimes/$runtime"
     if ((Test-Path -LiteralPath $bin -PathType Container) -and ($env:PATH -split ';') -notcontains $bin) { $env:PATH = $bin + ';' + $env:PATH }
 }
+$weztermBin = Join-Path $env:LOCALAPPDATA 'Programs/Neptune-WezTerm'
+if (Test-Path -LiteralPath (Join-Path $weztermBin 'wezterm.exe') -PathType Leaf) {
+    $env:PATH = (@($weztermBin) + @(($env:PATH -split ';') -ne $weztermBin)) -join ';'
+}
 if (-not $env:NEPTUNE_PROJECTS) { $env:NEPTUNE_PROJECTS = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Projects' }
 $env:OLLAMA_NO_CLOUD = '1'
 $env:OLLAMA_HOST = '127.0.0.1:11434'
@@ -14,6 +18,10 @@ if ($env:NEPTUNE_ACTIVE -eq '1' -or $env:HERDR_ENV -eq '1') {
 
 function proj { Set-Location -LiteralPath $env:NEPTUNE_PROJECTS }
 function neptune {
+    if ($args.Count -eq 1 -and $args[0] -eq 'doctor') {
+        & (Join-Path $HOME '.local/share/neptune/doctor.ps1')
+        return
+    }
     if ($args.Count -eq 1 -and $args[0] -in @('--version','-V')) { Write-Output 'NEPTUNE v2'; return }
     if ($PWD.ProviderPath -eq $HOME) { Set-Location -LiteralPath $env:NEPTUNE_PROJECTS -ErrorAction Stop }
     if ($env:HERDR_ENV -eq '1') { return }

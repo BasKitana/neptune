@@ -4,6 +4,8 @@ Use the existing Windows WezTerm + PowerShell + Herdr installation. Preserve act
 
 On Windows, copy `config/windows/DirectoryNames.format.ps1xml` beside the merged Neptune profile. Its directory listing view wraps full names in narrow panes.
 
+In the PowerShell 7 executable used by WezTerm, use `$PROFILE` to locate the startup file, including when Documents is redirected to OneDrive. Add `. "$HOME/.config/neptune/profile.ps1"` to that file after merging the Neptune profile. Install `skills/neptune/scripts/doctor.ps1` in `~/.local/share/neptune/` for on-demand Windows diagnostics.
+
 ## Mouse input
 
 If the Neptune sidebar ignores clicks, set `mouse_capture = true` under `[ui]` in your active Herdr config. On Windows, the Neptune profile uses `~/.config/herdr/config.toml`. Choose **Reload config** in Herdr's global menu to apply the change to the open client. In WezTerm, hold Shift while dragging to select text with the terminal.
