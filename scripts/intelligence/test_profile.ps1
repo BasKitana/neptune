@@ -21,6 +21,14 @@ try {
     }
     Assert-Equal (neptune --version) 'NEPTUNE v2'
     $env:NEPTUNE_ACTIVE='0'; $env:HERDR_ENV='0'
+    function herdr { $args[1] }
+    $normal = neptune
+    $first = neptune -Fresh
+    $second = neptune -Fresh
+    Assert-Equal (neptune) $normal
+    if ($first -eq $second -or !$first.StartsWith("$normal-") -or !$second.StartsWith("$normal-")) {
+        throw 'Expected separate sessions for fresh tabs'
+    }
     Assert-Equal ((codex resume --last | ConvertFrom-Json).argv) @('resume','--last')
     Assert-Equal ((claude --continue | ConvertFrom-Json).argv) @('--continue')
     $env:NEPTUNE_ACTIVE='1'; $env:HERDR_ENV='1'; $env:HERDR_PANE_ID='fixture-only'

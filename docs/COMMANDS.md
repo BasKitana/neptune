@@ -3,6 +3,7 @@
 | Command | Action |
 |---|---|
 | neptune | Open/attach NEPTUNE for the current project; use Projects when launched from home |
+| neptune -Fresh | Start an independent Windows session. Left-clicking WezTerm’s + uses this in Projects. |
 | neptune --version | Show the updated build name |
 | neptune doctor | On Windows, show where WezTerm launches from, identify running WezTerm console hosts, and check their files against the mouse-tested runtime |
 | proj | Go to Projects |

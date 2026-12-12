@@ -33,7 +33,9 @@ function neptune {
     try {
         $env:NEPTUNE_ACTIVE = '1'
         if (-not $env:NEPTUNE_FULL_ACCESS) { $env:NEPTUNE_FULL_ACCESS = '1' }
-        & herdr --session "neptune-$label-$hash"
+        $session = "neptune-$label-$hash"
+        if ($args.Count -eq 1 -and $args[0] -eq '-Fresh') { $session += "-" + [guid]::NewGuid().ToString("N").Substring(0,12) }
+        & herdr --session $session
     } finally {
         if ($null -eq $previousActive) { Remove-Item Env:NEPTUNE_ACTIVE -ErrorAction SilentlyContinue }
         else { $env:NEPTUNE_ACTIVE = $previousActive }

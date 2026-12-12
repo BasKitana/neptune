@@ -9,6 +9,19 @@ local act = wezterm.action
 config.default_domain = 'local'
 config.default_prog = { 'pwsh.exe', '-NoLogo', '-NoExit', '-Command', 'neptune' }
 
+local fresh_tab = { table.unpack(config.default_prog) }
+fresh_tab[#fresh_tab] = fresh_tab[#fresh_tab] .. ' -Fresh'
+
+wezterm.on('new-tab-button-click', function(window, pane, button)
+  if button == 'Left' then
+    window:perform_action(act.SpawnCommandInNewTab {
+      args = fresh_tab,
+      cwd = wezterm.home_dir,
+    }, pane)
+    return false
+  end
+end)
+
 -- ==========================================
 -- FROSTED DARK GLASS
 -- ==========================================
