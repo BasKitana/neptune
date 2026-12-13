@@ -13,8 +13,8 @@ config.default_prog = { 'pwsh.exe', '-NoLogo', '-NoExit', '-Command', 'neptune' 
 -- FROSTED DARK GLASS
 -- ==========================================
 
-config.window_background_opacity = 0.30
-config.text_background_opacity = 0.45
+config.window_background_opacity = 0.94
+config.text_background_opacity = 0.90
 config.win32_system_backdrop = 'Acrylic'
 
 -- ==========================================
