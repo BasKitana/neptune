@@ -15,7 +15,17 @@ for(const platform of ['win32','linux']) {
   assert(calls[0].args.some(s=>s.includes('herdr-agent-state.')));
  }
 }
+// Grok discovers the Claude SessionStart and Stop commands via compatibility.
+for (const imported of [true,false]) {
+ const calls=[];
+ const options={platform:'win32',env:imported?{...env,GROK_HOOK_EVENT:'session_start',GROK_SESSION_ID:'test'}:env,
+   spawn:(cmd,args)=>{calls.push(args);return {status:0};},input:'{}'};
+ if (imported) run('claude-session','windows',undefined,options);
+ run('name','windows',imported?'claude':'grok',options);
+ assert.deepEqual(calls,[['pane','report-metadata',env.HERDR_PANE_ID,'--source','neptune-role','--display-agent','grok','--token','role=grok']]);
+}
 let calls=0;
+run('worker-stop','windows',undefined,{env:{...env,GROK_HOOK_EVENT:'stop',NEPTUNE_SUPERVISOR_PANE:'fixture-parent'},platform:'win32',input:'{}',spawn:()=>{calls++;}});
 for(const kind of ['delegation-tool','delegation-prompt']) run(kind,'windows',undefined,{env,platform:'win32',spawn:()=>{calls++;}});
 run('name','windows','codex',{env:{},platform:'win32',spawn:()=>{calls++;}});
 run('name','ubuntu','codex',{env,platform:'win32',spawn:()=>{calls++;}});
@@ -32,4 +42,4 @@ run('worker-stop','ubuntu',undefined,{env:{...env,NEPTUNE_SUPERVISOR_PANE:'fixtu
 assert.equal(report.cmd,'python3');
 assert.deepEqual(report.args,['/home/fixture/.local/share/neptune/herdr_agents.py','report-hook']);
 assert.equal(report.options.input,'{"last_assistant_message":"done"}');
-console.log('PASS: both CLI names/platform paths, native session hooks, inactive/foreign no-ops, retired gates, nonblocking failures, worker reports.');
+console.log('PASS: CLI labels including Grok compatibility, native session hooks, inactive/foreign no-ops, retired gates, nonblocking failures, worker reports.');

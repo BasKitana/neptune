@@ -65,6 +65,11 @@ function codex {
         }
     } else { & $cli.Source @args }
 }
+function grok {
+    $cli = Get-Command grok -CommandType Application -ErrorAction Stop | Select-Object -First 1
+    Set-NeptunePrelaunchName grok
+    & $cli.Source @args
+}
 function claude {
     Set-NeptunePrelaunchName claude
     $cli = Get-Command claude -CommandType Application -ErrorAction Stop | Select-Object -First 1
@@ -81,3 +86,6 @@ function claude {
         else { $env:NEPTUNE_FULL_ACCESS = $previousPermission }
     }
 }
+
+$workflowStack = Join-Path $HOME '.local/share/neptune/workflow-stack.ps1'
+if (Test-Path -LiteralPath $workflowStack -PathType Leaf) { . $workflowStack }

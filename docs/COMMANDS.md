@@ -9,7 +9,12 @@
 | pwd / ls / cd folder / cd .. | Navigate |
 | codex | Start Codex with native behavior; use codex resume for existing sessions |
 | codex resume --all | Pick an older chat across directories |
+| stack | List saved Codex chats for the current folder in Windows PowerShell |
+| stack 1 | Resume chat number 1 from the displayed list |
+| stack -Archive 1 | Dismiss chat number 1 using Codex archive. The command prints how to restore it |
 | claude | Start Claude in the current pane; use --continue or --resume to resume |
+
+Windows Neptune shows up to six recent saved Codex chats when the shell opens or enters a folder. The list uses Codex history for that folder, with the most recently updated chat first.
 
 Herdr prefix: Ctrl+B, release, then key. Verify destination bindings in prefix+?.
 

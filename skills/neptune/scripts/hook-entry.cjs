@@ -8,11 +8,16 @@ function run(kind, origin, agent, options = {}) {
   const platform = options.platform || process.platform;
   if (env.NEPTUNE_ACTIVE !== '1' || env.HERDR_ENV !== '1' || !env.HERDR_PANE_ID) return 0;
   if ((origin === 'windows') !== (platform === 'win32')) return 0;
+  // Grok imports Claude's hooks. Its own Herdr integration owns session IDs.
+  if (env.GROK_HOOK_EVENT) {
+    if (kind !== 'name' || agent !== 'claude') return 0;
+    agent = 'grok';
+  }
   const spawn = options.spawn || spawnSync;
   try {
     let command, args, input;
     if (kind === 'name') {
-      if (!['codex','claude'].includes(agent)) return 0;
+      if (!['codex','claude','grok'].includes(agent)) return 0;
       command = env.HERDR_BIN_PATH || 'herdr';
       args = ['pane','report-metadata',env.HERDR_PANE_ID,'--source','neptune-role','--display-agent',agent,'--token','role='+agent];
       input = '';
