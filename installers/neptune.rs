@@ -14,6 +14,11 @@ fn run() -> io::Result<i32> {
     let home = env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" })
         .ok_or(io::Error::other("home directory unavailable"))?;
     let config = PathBuf::from(home).join(".neptune/config/herdr.toml");
+    let settings = if config.is_file() {
+        config.clone()
+    } else {
+        dir.join("preview.toml")
+    };
     let args: Vec<_> = env::args().skip(1).collect();
     let mut cmd = Command::new(&engine);
     match args.first().map(String::as_str) {
@@ -27,6 +32,15 @@ fn run() -> io::Result<i32> {
             );
             if !cmd.arg("--version").status()?.success() {
                 return Ok(1);
+            }
+            if !settings.is_file()
+                || !Command::new(&engine)
+                    .env("HERDR_CONFIG_PATH", &settings)
+                    .args(["config", "check"])
+                    .status()?
+                    .success()
+            {
+                return Err(io::Error::other("Missing or invalid Neptune settings"));
             }
             println!(
                 "Settings: {} ({}).",
@@ -82,14 +96,7 @@ fn run() -> io::Result<i32> {
             cmd.env("PATH", path)
                 .env("NEPTUNE_FULL_ACCESS", "0")
                 .env("NEPTUNE_SNAP_PREVIEW", "1")
-                .env(
-                    "HERDR_CONFIG_PATH",
-                    if config.is_file() {
-                        config
-                    } else {
-                        dir.join("preview.toml")
-                    },
-                )
+                .env("HERDR_CONFIG_PATH", settings)
                 .arg("--session")
                 .arg(format!("neptune-preview-{:016x}", hash.finish()));
             #[cfg(unix)]
