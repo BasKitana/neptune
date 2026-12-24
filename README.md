@@ -2,7 +2,9 @@
 
 Neptune opens a terminal workspace for each project. Use your existing terminal or **WezTerm**. The bundled **Herdr** engine runs inside it and manages sessions, panes, tabs, and the sidebar. Start **Codex** or **Claude** in any pane when you want an agent.
 
-[Watch the 57-second showcase](assets/neptune-showcase.mp4) · [Watch the narrated walkthrough](assets/neptune-demo.mp4)
+https://github.com/user-attachments/assets/d5c784b8-04d3-4d73-aa74-0bc1867571bc
+
+[Watch the 57-second showcase](assets/neptune-showcase.mp4) · [Watch with captions](https://baskitana.github.io/neptune/)
 
 ## Install the developer preview
 
