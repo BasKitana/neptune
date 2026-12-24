@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'skills/neptune/scripts'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'skills/neptune/scripts'))
 import local_tools
 import herdr_agents as agents
 

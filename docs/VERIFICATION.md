@@ -3,11 +3,11 @@
 Run these checks from the root of the main checkout. Use PowerShell 7 for the Windows profile and Bash for the Ubuntu profile. On Windows, Git Bash can run the Bash fixture.
 
 ```text
-python -m unittest discover -s scripts/intelligence -p 'test_*.py'
-node scripts/intelligence/test_hook_entry.cjs
-pwsh -NoProfile -File scripts/intelligence/test_profile.ps1
-bash scripts/intelligence/test_profile.sh
-python scripts/intelligence/benchmark_output.py
+python -m unittest discover -s tests -p 'test_*.py'
+node tests/test_hook_entry.cjs
+pwsh -NoProfile -File tests/test_profile.ps1
+bash tests/test_profile.sh
+python tests/benchmark_output.py
 ```
 
 ## What the checks cover
@@ -19,7 +19,7 @@ python scripts/intelligence/benchmark_output.py
 
 ## Custom Herdr build
 
-The terminal source lives on [neptune/terminal-motion](https://github.com/BasKitana/neptune/tree/neptune/terminal-motion). In a separate checkout of the [pinned revision](../config/herdr-ui-revision), run `cargo test --locked --lib` for the terminal library and `cargo test --locked --bin herdr` for the application. Add `--offline` if the dependencies are cached.
+From [terminal/](../terminal/) in this checkout, run `cargo test --locked --lib` for the terminal library and `cargo test --locked --bin herdr` for the application. Add `--offline` if the dependencies are cached.
 
 On Windows at `0423d0b4`, the library passed. The application run had 3,378 passes, 11 ignored tests and two failures. Recheck these before relying on tab drag behavior or API compatibility.
 

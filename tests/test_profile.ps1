@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+$root = Split-Path $PSScriptRoot -Parent
 $parseErrors = $null
 [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $root 'config/windows/profile.ps1'), [ref]$null, [ref]$parseErrors) | Out-Null
 if ($parseErrors.Count) { throw ($parseErrors | Out-String) }

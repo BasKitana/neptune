@@ -2,7 +2,7 @@
 
 Neptune opens a terminal workspace for each project. **WezTerm** provides the terminal window. **Herdr** runs inside it and manages sessions, panes, tabs, and the sidebar. Start **Codex** or **Claude** in any pane when you want an agent.
 
-[Watch the 57-second showcase](media/neptune-showcase.mp4) · [Watch the narrated walkthrough](docs/neptune-demo.mp4)
+[Watch the 57-second showcase](assets/neptune-showcase.mp4) · [Watch the narrated walkthrough](assets/neptune-demo.mp4)
 
 ## Open a project
 
@@ -35,17 +35,28 @@ git remote set-url origin https://github.com/BasKitana/neptune.git
 
 Follow [START-HERE.md](START-HERE.md) for [Windows](START-HERE.md#windows) or [Ubuntu and WSL](START-HERE.md#ubuntu-and-wsl).
 
-## Where the interface lives
+## Repository guide
 
-The [custom Herdr source](https://github.com/BasKitana/neptune/tree/neptune/terminal-motion) lives on the `neptune/terminal-motion` branch. The [revision file](config/herdr-ui-revision) selects the build used by the [Ubuntu launcher](scripts/launch-neptune.sh). The [Windows profile template](config/windows/profile.ps1) runs `herdr` from PATH. If your installed profile already selects a custom executable, preserve that setting when merging updates.
+| Directory | Contents |
+| --- | --- |
+| [terminal](terminal/) | Customized Herdr source and [Apache 2.0 license](terminal/LICENSE) |
+| [integrations](integrations/) | Codex and Claude hook templates |
+| [config](config/) | [Windows](config/windows/) and [Linux](config/linux/) profiles, WezTerm and Herdr settings |
+| [scripts](scripts/) | Ubuntu and WSL launcher |
+| [installers](installers/) | Pinned Herdr build and installation helper |
+| [skills/neptune](skills/neptune/) | Agent instructions and runtime helpers |
+| [tests](tests/) | Regression tests and offline benchmark |
+| [docs](docs/) and [assets](assets/) | Guides and demo videos |
+
+The [Ubuntu launcher](scripts/launch-neptune.sh) uses a cached build of the [pinned revision](config/herdr-ui-revision). It fetches that revision from `origin` on a cache miss. Local edits under `terminal/` require a separate development build. The [Windows profile](config/windows/profile.ps1) resolves `herdr` from PATH. Keep any existing custom executable path when merging updates.
 
 ## Development
 
 Run the offline checks from the repository root:
 
 ```sh
-python -m unittest discover -s scripts/intelligence -p 'test_*.py'
-node scripts/intelligence/test_hook_entry.cjs
+python -m unittest discover -s tests -p 'test_*.py'
+node tests/test_hook_entry.cjs
 ```
 
-See [Verification](docs/VERIFICATION.md) for details.
+See [Contributing](CONTRIBUTING.md), [Verification](docs/VERIFICATION.md), and [third-party notices](THIRD_PARTY_NOTICES.md).

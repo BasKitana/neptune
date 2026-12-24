@@ -9,7 +9,7 @@ import tempfile
 from unittest.mock import patch
 from test_worker_models import catalogue
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'skills/neptune/scripts'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'skills/neptune/scripts'))
 import herdr_agents as agents
 
 

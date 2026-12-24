@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-root="$(cd "$(dirname "$0")/../.." && pwd)"
+root="$(cd "$(dirname "$0")/.." && pwd)"
 tmp="$(mktemp -d)"
 mkdir "$tmp/bin"
 cleanup() {
@@ -14,7 +14,7 @@ for name in codex claude; do
 done
 printf '#!/usr/bin/env bash\nexit 0\n' > "$tmp/bin/node"
 chmod +x "$tmp/bin/node"
-source "$root/config/ubuntu/environment.bash"
+source "$root/config/linux/environment.bash"
 export PATH="$tmp/bin:$PATH"
 assert_equal() { [[ "$1" == "$2" ]] || { printf 'Expected: %s\nActual: %s\n' "$2" "$1" >&2; exit 1; }; }
 assert_equal "$(neptune --version)" "NEPTUNE v2"

@@ -23,7 +23,7 @@ Explicit CLI permission flags take precedence. See [Permissions and sessions](do
 ## Windows
 
 1. In PowerShell 7, run `Get-Command herdr` and check which executable it resolves to. The [profile template](config/windows/profile.ps1) uses that command. Keep any existing custom Herdr path if you use Neptune’s tab and sidebar controls.
-2. Merge [herdr.toml](config/windows/herdr.toml) into `~/.config/herdr/config.toml`. Merge the [Windows WezTerm settings](config/wezterm-windows.lua) into your active WezTerm configuration if you want it to open Neptune automatically.
+2. Merge [herdr.toml](config/windows/herdr.toml) into `~/.config/herdr/config.toml`. Merge the [Windows WezTerm settings](config/windows/wezterm.lua) into your active WezTerm configuration if you want it to open Neptune automatically.
 3. Merge the profile template into `~/.config/neptune/profile.ps1`. Place [DirectoryNames.format.ps1xml](config/windows/DirectoryNames.format.ps1xml) beside it. Open the PowerShell startup file identified by `$PROFILE` and add the following line once.
 
 ```powershell
@@ -34,13 +34,13 @@ Explicit CLI permission flags take precedence. See [Permissions and sessions](do
 
 ## Ubuntu and WSL
 
-1. Merge [environment.bash](config/ubuntu/environment.bash) into `~/.config/neptune/environment.bash` and [herdr.toml](config/ubuntu/herdr.toml) into `~/.config/herdr/config.toml`. Add this line once to your interactive `~/.bashrc`.
+1. Merge [environment.bash](config/linux/environment.bash) into `~/.config/neptune/environment.bash` and [herdr.toml](config/linux/herdr.toml) into `~/.config/herdr/config.toml`. Add this line once to your interactive `~/.bashrc`.
 
 ```bash
 source "$HOME/.config/neptune/environment.bash"
 ```
 
-2. For an installed Herdr on PATH, run `neptune` from Bash. The [WSL WezTerm template](config/wezterm-ubuntu.lua) expects a distribution named `Ubuntu` and an executable [launcher](config/ubuntu/neptune) at `~/.local/bin/neptune`.
+2. For an installed Herdr on PATH, run `neptune` from Bash. The [WSL WezTerm template](config/linux/wezterm.lua) expects a distribution named `Ubuntu` and an executable [launcher](config/linux/neptune) at `~/.local/bin/neptune`.
 3. For the custom tab interface, run `bash /absolute/path/to/neptune/scripts/launch-neptune.sh` from your project folder. Substitute the actual checkout path. The first launch builds the pinned Herdr revision using Rust, Zig 0.16.0, and Herdr’s build dependencies. See [how the updater selects a revision](docs/SETUP.md#keep-the-custom-terminal-ui-in-sync-on-ubuntu-or-wsl). Later launches reuse the cached build. After updating the checkout, reopen through this same launcher.
 
 ## Agent integration
@@ -51,8 +51,8 @@ Merge the matching hooks into the CLI you use. Keep Herdr’s session-state scri
 
 | Shell | Codex | Claude |
 | --- | --- | --- |
-| PowerShell | [Windows hooks](config/hooks/windows.json) | [Windows hooks](config/hooks/windows-claude.json) |
-| Bash | [Ubuntu hooks](config/hooks/ubuntu.json) | [Ubuntu hooks](config/hooks/ubuntu-claude.json) |
+| PowerShell | [Windows hooks](integrations/windows.json) | [Windows hooks](integrations/windows-claude.json) |
+| Bash | [Ubuntu hooks](integrations/ubuntu.json) | [Ubuntu hooks](integrations/ubuntu-claude.json) |
 
 ## Verify the setup
 

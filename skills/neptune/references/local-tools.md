@@ -3,7 +3,7 @@
 Run the installed helper directly from a shell. For example, in PowerShell run these commands from the repository root. In Bash use `python3` in place of `python`. Substitute the returned `details_path` for the placeholder.
 
 ```powershell
-python "$HOME/.local/share/neptune/local_tools.py" check --timeout 120 -- node scripts/intelligence/test_hook_entry.cjs
+python "$HOME/.local/share/neptune/local_tools.py" check --timeout 120 -- node tests/test_hook_entry.cjs
 python "$HOME/.local/share/neptune/local_tools.py" details "<details_path>" --field stderr --offset 0 --limit 2000
 ```
 

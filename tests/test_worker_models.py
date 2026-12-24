@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'skills/neptune/scripts'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'skills/neptune/scripts'))
 import worker_models as policy
 
 

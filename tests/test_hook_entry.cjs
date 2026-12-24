@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const {run} = require('../../skills/neptune/scripts/hook-entry.cjs');
+const {run} = require('../skills/neptune/scripts/hook-entry.cjs');
 const env={NEPTUNE_ACTIVE:'1',HERDR_ENV:'1',HERDR_PANE_ID:'fixture-pane'};
 for(const platform of ['win32','linux']) {
  const origin=platform==='win32'?'windows':'ubuntu';
