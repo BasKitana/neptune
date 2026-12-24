@@ -6,7 +6,27 @@ Neptune opens a terminal workspace for each project. Use your existing terminal 
 
 ## Install the developer preview
 
-[Install Neptune](docs/INSTALL.md) on Windows x64, Linux x64 or ARM64, or Apple Silicon. No AI subscription is required to open a workspace. Run `neptune doctor` to verify the installation. The portable preview leaves your shell profiles and CLI permission settings alone.
+[Website](https://baskitana.github.io/neptune/) · [Downloads](https://github.com/BasKitana/neptune/releases/tag/v0.1.0) · [Installation and removal](docs/INSTALL.md)
+
+**Windows x64 · PowerShell 7**
+
+```powershell
+irm https://raw.githubusercontent.com/BasKitana/neptune/v0.1.0/install.ps1 | iex
+```
+
+**Linux x64 and ARM64**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/BasKitana/neptune/v0.1.0/install.sh | bash
+```
+
+**Homebrew · Linux and experimental Apple Silicon source build**
+
+```sh
+brew install baskitana/neptune/neptune
+```
+
+Review the [PowerShell](install.ps1) and [Bash](install.sh) scripts before running remote code. No AI subscription is required to open a workspace. Run `neptune doctor` to verify the installation. The portable preview leaves your shell profiles and CLI permission settings alone.
 
 ## Open a project
 

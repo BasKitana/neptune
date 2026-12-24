@@ -16,13 +16,21 @@ irm https://raw.githubusercontent.com/BasKitana/neptune/v0.1.0/install.ps1 | iex
 
 Open a new terminal after installation. The installer adds `~/.neptune/bin` to your user PATH. If another profile defines a Neptune function, use `& "$HOME/.neptune/bin/neptune.cmd" doctor`. To skip the PATH change, save the script locally and run `./install.ps1 -NoPath`.
 
-### Linux x64 and ARM64, or macOS on Apple Silicon
+### Linux x64 and ARM64
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/BasKitana/neptune/v0.1.0/install.sh | bash
 ```
 
-The command lives at `~/.local/bin/neptune`. Add that directory to PATH if needed. Linux builds target glibc systems. On macOS, use one installation method at a time.
+The command lives at `~/.local/bin/neptune`. Add that directory to PATH if needed. Linux builds target glibc systems. Choose one installation method per machine.
+
+### Homebrew on Apple Silicon or Linux
+
+```sh
+brew install baskitana/neptune/neptune
+```
+
+The [Homebrew tap](https://github.com/BasKitana/homebrew-neptune) uses the release archives on Linux. On Apple Silicon it builds the tagged source with Rust and Zig 0.16. The Mac build is experimental and pending verification. Use `brew upgrade baskitana/neptune/neptune` or `brew uninstall baskitana/neptune/neptune` for this method.
 
 ## First session
 
