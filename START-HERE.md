@@ -1,12 +1,63 @@
-# Install or update NEPTUNE v2
+# Set up or update Neptune
 
-This updates the existing NEPTUNE command. Read AGENTS.md, config/GLOBAL-AGENTS.md, and docs/SETUP.md. Inspect Git status and the host's actual profile, runtimes, tools, native session hooks, and instructions first. Back up changed settings outside the source repository. Preserve unrelated settings, work, auth, model/effort, trust, and history.
+Neptune uses an existing terminal and shell installation. Choose the instructions for the shell where you run your projects. For an update, back up your active configuration and merge only the changes you need. Keep your runtime paths, hooks, sign-ins, session history, worktrees, and recovery records.
 
-1. Reuse the existing native WezTerm/Herdr/PowerShell or supported Bash setup. Do not install WSL, Docker, VMs, paid providers, or a new agent framework. Keep OpenCode removed and Ollama local-only.
-2. Merge the matching shell template. Preserve assigned worktree directories and runtime executable resolution. NEPTUNE opens Herdr without starting coding work. The active CLI supplies its display name.
-3. Install the NEPTUNE skill and all current scripts into ~/.local/share/neptune. Remove only retired delegation_gate.py; retain legacy neptune.py and worker_models.py for existing history/optional workers. Preserve portable runtimes and runtime diagnostics.
-4. Keep official Herdr session scripts. Merge the matching hooks: windows.json / ubuntu.json for Codex, windows-claude.json / ubuntu-claude.json for Claude. Remove retired NEPTUNE delegation-prompt/delegation-tool handlers and the old NEPTUNE name hook from UserPromptSubmit. Keep startup naming and optional worker-stop reports. Native hook trust must use supported native interfaces.
-5. Merge the short global policy. Remove old required Orchestrator, mandatory delegation, and takeover instructions. FirstMate owns tracked tasks on supported hosts; leave unavailable integration clearly marked, without replacing it with another ledger.
-6. For this authorized host, full local access is the NEPTUNE default, with NEPTUNE_FULL_ACCESS=0 and explicit native flags respected. Another destination must authorize its own permissions. Do not change the user's main model/effort or enable new spending.
-7. Run offline regression/benchmark checks and parse configs. Run live naming/delegation/resume checks only inside a genuine Herdr pane; never fabricate IDs or terminate existing agents for setup.
-8. Report changes, verification, backups, and remaining live/usage/FirstMate gaps. No guessed quota or savings.
+## Choose permissions
+
+The supplied shell profiles give Codex and Claude full local tool access by default in Neptune. To keep each CLI’s native permissions, set this before launching Neptune, or put it in your shell startup file before loading the Neptune profile.
+
+**PowerShell 7**
+
+```powershell
+$env:NEPTUNE_FULL_ACCESS = '0'
+```
+
+**Bash**
+
+```bash
+export NEPTUNE_FULL_ACCESS=0
+```
+
+Explicit CLI permission flags take precedence. See [Permissions and sessions](docs/SETUP.md#permissions-and-sessions) for the exact defaults.
+
+## Windows
+
+1. In PowerShell 7, run `Get-Command herdr` and check which executable it resolves to. The [profile template](config/windows/profile.ps1) uses that command. Keep any existing custom Herdr path if you use Neptune’s tab and sidebar controls.
+2. Merge [herdr.toml](config/windows/herdr.toml) into `~/.config/herdr/config.toml`. Merge the [Windows WezTerm settings](config/wezterm-windows.lua) into your active WezTerm configuration if you want it to open Neptune automatically.
+3. Merge the profile template into `~/.config/neptune/profile.ps1`. Place [DirectoryNames.format.ps1xml](config/windows/DirectoryNames.format.ps1xml) beside it. Open the PowerShell startup file identified by `$PROFILE` and add the following line once.
+
+```powershell
+. "$HOME/.config/neptune/profile.ps1"
+```
+
+4. Follow [Agent integration](#agent-integration), then open a fresh PowerShell window. Run `neptune doctor` for diagnostics. If mouse movement types characters into a pane, see the [Windows mouse repair](docs/WINDOWS-MOUSE-FIX.md).
+
+## Ubuntu and WSL
+
+1. Merge [environment.bash](config/ubuntu/environment.bash) into `~/.config/neptune/environment.bash` and [herdr.toml](config/ubuntu/herdr.toml) into `~/.config/herdr/config.toml`. Add this line once to your interactive `~/.bashrc`.
+
+```bash
+source "$HOME/.config/neptune/environment.bash"
+```
+
+2. For an installed Herdr on PATH, run `neptune` from Bash. The [WSL WezTerm template](config/wezterm-ubuntu.lua) expects a distribution named `Ubuntu` and an executable [launcher](config/ubuntu/neptune) at `~/.local/bin/neptune`.
+3. For the custom tab interface, run `bash /absolute/path/to/neptune/scripts/launch-neptune.sh` from your project folder. Substitute the actual checkout path. The first launch builds the pinned Herdr revision using Rust, Zig 0.16.0, and Herdr’s build dependencies. See [how the updater selects a revision](docs/SETUP.md#keep-the-custom-terminal-ui-in-sync-on-ubuntu-or-wsl). Later launches reuse the cached build. After updating the checkout, reopen through this same launcher.
+
+## Agent integration
+
+Use Node.js for the hooks and Python for the helper scripts. Install the files from [skills/neptune/scripts](skills/neptune/scripts/) together under `~/.local/share/neptune/`. For agent instructions, review the [Neptune skill](skills/neptune/SKILL.md) and [global guidance](config/GLOBAL-AGENTS.md) alongside your existing rules.
+
+Merge the matching hooks into the CLI you use. Keep Herdr’s session-state scripts and existing unrelated hooks. Review hook trust in each CLI.
+
+| Shell | Codex | Claude |
+| --- | --- | --- |
+| PowerShell | [Windows hooks](config/hooks/windows.json) | [Windows hooks](config/hooks/windows-claude.json) |
+| Bash | [Ubuntu hooks](config/hooks/ubuntu.json) | [Ubuntu hooks](config/hooks/ubuntu-claude.json) |
+
+## Verify the setup
+
+1. Open a fresh shell outside Herdr. Run `neptune --version` to check that the shell profile loaded. This reports the launcher version.
+2. Change to a project folder and run `neptune`, or use the custom Ubuntu launcher above. Check that Herdr opens a shell in your project. Running `neptune` inside Herdr skips starting a nested session.
+3. Start your preferred CLI and check the pane label. Use `codex resume` or `claude --resume` to reopen a saved conversation.
+
+See [daily commands](docs/COMMANDS.md) for shortcuts and saved chats. For source changes, see [offline checks](docs/VERIFICATION.md). Maintainers should also read [AGENTS.md](AGENTS.md) before changing an existing installation.

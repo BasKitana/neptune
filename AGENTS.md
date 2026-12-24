@@ -1,6 +1,6 @@
 # NEPTUNE source maintenance
 
-Read START-HERE.md before setup work. Use K.I.S.S. and Ponytail; merge existing settings and back them up. User instructions take precedence over older workflow documentation. Delegation is optional and the main AI model/effort belongs to the user.
+Read [START-HERE.md](START-HERE.md) before setup work. Check [verification instructions](docs/VERIFICATION.md) for the relevant branch. Use K.I.S.S. and Ponytail; merge existing settings and back them up. User instructions take precedence over older workflow documentation. Delegation is optional and the main AI model/effort belongs to the user.
 
 Use native Windows tools on Windows. Do not install WSL, Docker, VMs, or a new task framework to make FirstMate available. Preserve existing runtime fixes, supported native session integrations, worktrees, logs, and ledger history. Never copy credentials or session data into this repository.
 

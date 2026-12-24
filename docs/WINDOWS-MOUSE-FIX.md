@@ -59,11 +59,13 @@ Keep the downloaded package for its license, notices, and recovery reference. If
 
 ## Point Neptune's WezTerm shortcuts at the repaired copy
 
-Update the user's Start menu and pinned taskbar shortcuts to the printed `wezterm-gui.exe` path. Set shortcut arguments to `start --always-new-process` so a launch uses the repaired installation. Back up existing shortcuts first. The current `~/.wezterm.lua` still controls Neptune's PowerShell launch, appearance, and mouse bindings.
+Update the user's Start menu and pinned taskbar shortcuts to the printed `wezterm-gui.exe` path. Set shortcut arguments to `start --always-new-process` so a launch uses the repaired installation. Back up existing shortcuts first. The active WezTerm configuration still controls Neptune's PowerShell launch, appearance, and mouse bindings.
 
 Close and reopen WezTerm through the updated shortcut to load the replacement runtime. Existing windows retain their loaded runtime. Preserve active work and Herdr sessions while switching clients.
 
 Verify that moving the pointer across a plain PowerShell pane leaves the prompt clean, clicking the tab-bar plus creates a tab, and scrolling and dragging work. Shift + left-drag uses WezTerm's text selection when Herdr captures the mouse.
+
+Run `neptune doctor` in PowerShell 7 with the [diagnostic script](../skills/neptune/scripts/doctor.ps1) installed. Compare the running host path with your shortcut target. The [profile template](../config/windows/profile.ps1) also checks `%LOCALAPPDATA%/Programs/Neptune-WezTerm`, so the command on PATH may resolve to a different copy.
 
 ## Verification on the repaired Windows host
 

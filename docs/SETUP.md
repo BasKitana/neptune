@@ -1,6 +1,8 @@
-# NEPTUNE v2 setup
+# Neptune setup reference
 
-Use the existing Windows WezTerm + PowerShell + Herdr installation. Preserve actual paths, runtime binaries, helper matching, profiles, project directories, native integrations, sign-ins, and trust. Merge config instead of overwriting unrelated settings. This repository's templates are not an automatic installer.
+Start with the [platform instructions](../START-HERE.md). These templates assume an existing shell and terminal installation. Merge only the relevant settings and keep backups outside the checkout.
+
+## Windows profile
 
 On Windows, copy `config/windows/DirectoryNames.format.ps1xml` beside the merged Neptune profile. Its directory listing view wraps full names in narrow panes.
 
@@ -16,17 +18,19 @@ If moving the mouse types numbers or garbage into a PowerShell pane, install the
 
 FirstMate is the only task authority on hosts where its upstream runtime is installed and supported. Require the actual FM_HOME and installed instructions; retain task IDs, briefs, inboxes, worktrees, and recovery/session references. A compact current brief contains goal, decisions, relevant files, verified check/revision, blocker, next action. Load history only when needed. NEPTUNE diagnostic artifacts track launches/output, not a parallel backlog.
 
-This Windows host has no configured FirstMate home. The previous package only established an Ubuntu backend, and there is no user Ubuntu distribution here. FirstMate live integration is unavailable, not verified. Do not install WSL/Docker, port FirstMate, or recreate its task engine. Direct AI work and optional Herdr workers do not require FirstMate. Preserve the legacy neptune.py and governance.sqlite3 data for existing history; stop using them for new task administration.
+Check the destination’s installed instructions and `FM_HOME` before using FirstMate. If unavailable, work directly. Preserve existing `neptune.py` and `governance.sqlite3` data for legacy access. Keep the active database on its owning host outside synced folders.
 
 ## Permissions and sessions
 
-Full local tool access is the user-requested default inside NEPTUNE for both main CLIs and optional workers. Codex uses --sandbox danger-full-access --ask-for-approval never; Claude uses --permission-mode bypassPermissions. The setting is scoped to active NEPTUNE/Herdr launches. NEPTUNE_FULL_ACCESS=0 retains native defaults; explicit CLI permission flags take precedence. Native managed restrictions remain authoritative. Other destinations must authorize their own permissions; this does not authorize new API spending, credentials, publication, or deployment.
+In an active Neptune Herdr shell, the supplied profiles add `--no-daemon` to Codex. By default they also add `--sandbox danger-full-access` and `--ask-for-approval never` independently. Setting only a sandbox flag still leaves the approval default in effect, and vice versa. Claude defaults to `--permission-mode bypassPermissions` unless you supply a permission mode or the explicit skip-permissions flag.
 
-Keep native session commands (`codex resume`, `claude --continue` / `--resume`) and current history. Bare CLI invocation retains native behavior. Do not copy session stores or auth through Git. Keep Herdr restore settings, clipboard, navigation, and the existing sidebar unchanged. The sidebar starts with the CLI name. Once the agent understands its assignment, it sets a short role for its own pane. The label persists across follow-up prompts and can change when the assignment changes.
+Set [NEPTUNE_FULL_ACCESS=0](../START-HERE.md#choose-permissions) before launching to leave both CLIs’ permission settings to their native configuration. Codex still receives `--no-daemon`. Existing processes retain their launch settings. Native restrictions and destination permissions still apply.
+
+Keep native session commands (`codex resume`, `claude --continue` / `--resume`) and current history. Do not copy session stores or auth through Git. Keep Herdr restore settings, clipboard, navigation, and the existing sidebar unchanged. The sidebar starts with the CLI name. Once the agent understands its assignment, it sets a short role for its own pane. The label persists across follow-up prompts and can change when the assignment changes.
 
 ## Hooks and runtime
 
-Keep official Herdr session-state scripts. Merge windows.json / ubuntu.json for Codex and the corresponding -claude.json for Claude. Preserve unrelated hooks and native trust; remove retired NEPTUNE delegation handlers. Naming and worker reports are optional/nonblocking. Worker Stop reports are bounded evidence for review, not automatic success or acknowledgment loops. Install all current runtime scripts together. Existing portable Python/Codex repairs are bounded and local; do not download or replace credentials during repair.
+The [hook adapter](../skills/neptune/scripts/hook-entry.cjs) expects Herdr’s session scripts in `~/.codex/` and `~/.claude/hooks/`, named `herdr-agent-state.ps1` on Windows or `herdr-agent-state.sh` on Ubuntu. Keep these installed separately. Merge windows.json / ubuntu.json for Codex and the corresponding -claude.json for Claude. Preserve unrelated hooks and native trust; remove retired NEPTUNE delegation handlers. Naming and worker reports are optional/nonblocking. Worker Stop reports are bounded evidence for review, not automatic success or acknowledgment loops. Install all current runtime scripts together. Existing portable Python/Codex repairs are bounded and local; do not download or replace credentials during repair.
 
 ## Usage
 
@@ -34,4 +38,4 @@ Prefer supported native usage/status evidence. local_tools.py can read explicit 
 
 ## Keep the custom terminal UI in sync on Ubuntu or WSL
 
-Point your existing Neptune shortcut at `bash /absolute/path/to/neptune-setup/scripts/launch-neptune.sh` once. Then run `git pull` in that checkout and reopen Neptune. On launch, the script builds and caches the Herdr revision pinned by the checkout if it is missing. Later launches reuse the cached binary. The updater needs Rust via rustup, Zig 0.16.0, and the Herdr build prerequisites on the first build. Existing Neptune settings and session files stay in their usual locations. This launcher is for Ubuntu/WSL. Native Windows builds use a different executable.
+Point your existing Neptune shortcut at `bash /absolute/path/to/neptune/scripts/launch-neptune.sh` once. The updater fetches the pinned commit from the checkout’s `origin`. Verify that remote points to the Neptune repository. Then run `git pull --ff-only` in that checkout and reopen Neptune. On launch, the script builds and caches the Herdr revision pinned by the checkout if it is missing. Later launches reuse the cached binary. The updater needs Rust via rustup, Zig 0.16.0, and the Herdr build prerequisites on the first build. Existing Neptune settings and session files stay in their usual locations. This launcher is for Ubuntu/WSL. Native Windows builds use a different executable.

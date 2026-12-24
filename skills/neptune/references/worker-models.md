@@ -19,7 +19,7 @@ Known economical fallback for missing GPT-6 Luna is GPT-5.6 Luna. Stronger non-r
 
 The main AI may explicitly choose any other visible catalogue model and any supported effort when justified by task evidence. Supply `--reason`. Automatic defaults avoid max/ultra; explicit use needs a concrete reason. Later user requests for a specific worker model are honored within the approval rules.
 
-**GPT-6.1 Sol and GPT-6 Astra always require task-specific human approval**, at every effort level, including versioned IDs in those model families. High effort on other models does not itself require approval: this is the user's revised rule, replacing the earlier low/medium-only proposal.
+**GPT-6.1 Sol and GPT-6 Astra always require task-specific human approval**, at every effort level, including versioned IDs in those model families. High effort on other models does not itself require approval: the restriction applies to the listed model families.
 
 After one failed bounded attempt, a focused retry can use Luna high. Complex work that failed once can use GPT-6 Sol medium. After two failed attempts, stop automatic retries and request a scoped escalation decision. Do not silently create duplicate workers or switch settings in an existing busy conversation. Inspect existing progress before reusing or replacing a worker.
 
@@ -34,7 +34,7 @@ python3 ~/.local/share/neptune/herdr_agents.py spawn "Frontend Engineer" \
   --task "Implement the agreed small UI change; run its focused acceptance checks."
 ```
 
-The default complexity is `bounded`; choose `simple`, `complex`, or `sensitive` from actual task evidence. `--failed-attempts 0|1|2` carries observed failures, not speculative estimates. `--model`, `--effort`, and `--reason` allow a justified explicit choice. The helper validates before creating a tab, then launches Codex with explicit model, `model_reasoning_effort`, and Standard service tier. It never changes the parent's configuration.
+The default complexity is `bounded`; choose `simple`, `complex`, or `sensitive` from actual task evidence. `--failed-attempts 0|1|2` carries observed failures, not speculative estimates. `--model`, `--effort`, and `--reason` allow a justified explicit choice. The helper validates before creating a tab, then launches Codex with explicit model, `model_reasoning_effort`, and the CLI setting `service_tier="default"`. It never changes the parent's configuration.
 
 Records live at `~/.local/state/neptune/workers/<actual-worker-name>.json`. Compact output includes model/effort, submitted state, worker/pane IDs, and a details path. Scope and launch diagnostics stay in local records. The record describes launch settings, not proof that the running model never changed. Completion reports identify the worker and link to full local output; verify actual changes and checks before acceptance.
 
@@ -46,26 +46,13 @@ An attempted restricted launch stops before creating a pane and emits `approval_
 
 The scope digest includes role, full assigned task, directory, model and effort. A change invalidates the record. Do not create a blanket approval, invent a human reference or treat approval of the environment as approval for a restricted worker. These local records enforce workflow consistency; with unrestricted filesystem access they are not a tamper-proof security boundary. Global agent instructions remain necessary for manual CLI launches and in-chat model changes.
 
-## Ledger and FirstMate
+## FirstMate and legacy records
 
-`neptune.py route` returns model, effort, reason and approval status instead of `native CLI default`. It remains a recommendation and does not launch anything. It respects observed Codex availability and quota; a stale/unknown allowance is disclosed, not fabricated. Current automatic model selection uses Codex subscription models only. Claude requires an explicitly selected and supported Claude model/effort and a reason; it is never a silent provider fallback. OpenCode remains removed.
+Use FirstMate’s installed instructions for tracked tasks on supported hosts. Preserve task IDs, briefs, worktrees and recovery references. The routing and review commands in `neptune.py` belong to the legacy workflow. Preserve its database for historical access and avoid creating a second task ledger.
 
-`firstmate-command ... relaunch` pins model and effort through FirstMate's existing `--model`/`--effort` flags. It emits a command rather than executing it. Inspect actual old-worker state and preserve work before any replacement. Direct FirstMate commands must follow the same documented worker policy.
+## Review worker results
 
-## main AI acceptance gate
-
-Every finished worker turn needs a critical main AI review before presenting its output as verified. Check the actual diff or findings, acceptance criteria, correctness, relevant edge cases, security, tests and unsupported claims. For research, challenge source quality and conclusions; for file/count tasks, verify scope and counting rules. Review does not mean automatically launching another full duplicate review.
-
-Return specific defects and acceptance checks to the same visible worker, then inspect the corrected result. Keep the user's conversation responsive; share progress or an honest blocker when needed. Do not hide failures until everything appears perfect. Use another specialist only when independent expertise or review scope justifies it, selected under the same worker model policy.
-
-For ledger-owned work, after a stable passing checkpoint record:
-
-```bash
-python3 <skill-directory>/scripts/neptune.py --home <FM_HOME> --project <git-root> \
-  review-worker <task-id> accept "Reviewed actual changes and evidence; findings resolved; acceptance criteria met."
-```
-
-Use `changes-requested` instead of `accept` when issues remain. The note must reflect the real review, not a copied ceremonial phrase. `complete` refuses absent/rejected reviews or a review for another checkpoint. Any new checkpoint invalidates the old acceptance, even when the Git fingerprint is unchanged. A supervised worker cannot accept its own task. These are local workflow guards, not proof that a model's critique was competent.
+Check the actual changes, acceptance criteria, tests and unresolved risks before reporting completion. Return specific defects to the same available worker when appropriate. Keep the original work and recovery references intact.
 
 ## Verification limits
 

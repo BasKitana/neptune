@@ -1,22 +1,33 @@
 # Daily commands
 
-| Command | Action |
-|---|---|
-| neptune | Open/attach NEPTUNE for the current project; use Projects when launched from home |
-| neptune --version | Show the updated build name |
-| neptune doctor | On Windows, show where WezTerm launches from, identify running WezTerm console hosts, and check their files against the mouse-tested runtime |
-| proj | Go to Projects |
-| pwd / ls / cd folder / cd .. | Navigate |
-| codex | Start Codex with native behavior; use codex resume for existing sessions |
-| codex resume --all | Pick an older chat across directories |
-| stack | List saved Codex chats for the current folder in Windows PowerShell |
-| stack 1 | Resume chat number 1 from the displayed list |
-| stack -Archive 1 | Dismiss chat number 1 using Codex archive. The command prints how to restore it |
-| claude | Start Claude in the current pane; use --continue or --resume to resume |
+Run these commands after [loading the matching shell profile](../START-HERE.md). Both templates use the current project directory to choose a Herdr session. From your home directory they first switch to `NEPTUNE_PROJECTS`, which defaults to Documents/Projects in PowerShell and `~/Projects` in Bash.
 
-Windows Neptune shows up to six recent saved Codex chats when the shell opens or enters a folder. The list uses Codex history for that folder, with the most recently updated chat first.
+| Command | What it does |
+| --- | --- |
+| `neptune` | Open or attach to the project session. Inside Herdr the launcher skips creating a nested session. |
+| `neptune --version` | Print the shell template’s version, currently `NEPTUNE v2`. |
+| `proj` | Change to the projects directory. |
+| `codex` or `claude` | Start a CLI in this pane. See [permissions](../START-HERE.md#choose-permissions) before launching. |
+| `codex resume` or `claude --resume` | Choose a saved conversation in the native CLI. |
+| `claude --continue` | Continue the previous Claude conversation. |
 
-Herdr prefix: Ctrl+B, release, then key. Verify destination bindings in prefix+?.
+## PowerShell 7
+
+| Command | What it does |
+| --- | --- |
+| `neptune doctor` | Check WezTerm paths and compare ConPTY files against the [tested pair](WINDOWS-MOUSE-FIX.md). Requires `doctor.ps1`. |
+| `grok` | Label the pane and forward arguments to an existing Grok executable. |
+| `stack` | List saved Codex chats for this folder. |
+| `stack 1` | Resume the first chat from the displayed list. |
+| `stack -Archive 1` | Archive that chat and print the restore command on success. |
+
+The profile loads `workflow-stack.ps1` when installed. In an active Neptune Herdr shell, the first prompt and each directory change show up to six recent chats. Run `stack` again before selecting a number if you changed folders.
+
+Some installed profiles also provide `neptune history`, `checkpoint`, `resume`, and `recover` through `checkpoints.cjs`. This checkout lacks that helper and those subcommands. Preserve existing integrations during updates. Use the native resume commands above on a fresh setup.
+
+## Herdr shortcuts
+
+Press **Ctrl+B**, release, then press the listed key. Use **?** after the prefix to check your active bindings.
 
 | Key after prefix | Action |
 |---|---|
@@ -25,15 +36,13 @@ Herdr prefix: Ctrl+B, release, then key. Verify destination bindings in prefix+?
 | Tab / z | Next pane / zoom toggle |
 | c / n / p | New / next / previous tab |
 | 1..9 | Select tab |
-| Shift+T / Shift+W | Rename tab / Space |
-| w | Space picker |
+| Shift+T / Shift+W | Rename tab / workspace |
+| w | Workspace picker |
 | [ | Keyboard copy mode: Space selects, movement extends, y copies, Esc exits |
 | Shift+R | Reload config |
 | q | Detach, keeping session running |
 | x / Shift+X | Close pane / tab; may terminate its processes |
 
-Clipboard: Shift-drag selects/copies in WezTerm; Ctrl+Shift+C copies a host selection; Ctrl+V or Ctrl+Shift+V pastes. Herdr mouse selection can copy independently. Test both paths on the laptop.
+Both WezTerm templates use **Ctrl+Shift+C** to copy and **Ctrl+V** or **Ctrl+Shift+V** to paste. Hold **Shift** while dragging for WezTerm selection. Both Herdr templates enable mouse capture and copy on selection.
 
-For visible workers, use the NEPTUNE skill and ~/.local/share/neptune/herdr_agents.py, inside genuine Herdr context. Keep real pane/tab references and inspect actual chat output.
-
-NEPTUNE v2: delegation is optional. Use local_tools.py check for bounded check results; details retrieves full output in pages. Use herdr_agents.py inspect NAME for status; add --transcript only when needed. FirstMate owns tracked tasks on supported hosts. NEPTUNE_FULL_ACCESS=0 selects native/default permissions for a launch. Native permission flags remain available.
+See [local checks and saved output](../skills/neptune/references/local-tools.md) and [optional visible workers](../skills/neptune/references/visible-agents.md).

@@ -1,14 +1,6 @@
-# NEPTUNE v2 verification
+# Verify Neptune
 
-Verified on this Windows host:
-
-- 59 Python tests passed: existing legacy history/checkpoint/model-policy coverage plus compact output, lossless retrieval, failure exit codes, timeout partial logs, missing executables, native usage parsing, explicit transcript retrieval, path bounds, and inherited worker permissions.
-- Node regression checks passed for both CLI labels/platform paths, native session registration, optional worker reports, retired delegation handlers, inactive/foreign-host skips, and nonblocking hook failures.
-- PowerShell and Git Bash launcher tests passed with intercepted/stub CLIs: NEPTUNE-only full-access defaults, native resume argument preservation, explicit permission overrides, and restricted opt-out. PowerShell environment restoration is also checked. No fixture pane IDs reach real Herdr.
-- Before/after offline benchmark uses the same bounded mocked task and fixed 60-line transcript. Worker-launch response: 4,735 -> 312 bytes (93.4% smaller in this fixture); brief: 1,008 -> 381 bytes; Herdr calls: 9 -> 6; transcript reads at launch: 1 -> 0. No model calls. This is not a token/quota/billing measurement.
-- Usage parser read the current chat's native Codex token totals and rate-limit snapshot without returning chat text. This is observational telemetry, not a controlled savings comparison.
-
-Reproduce:
+Run these checks from the root of the main checkout. Use PowerShell 7 for the Windows profile and Bash for the Ubuntu profile. On Windows, Git Bash can run the Bash fixture.
 
 ```text
 python -m unittest discover -s scripts/intelligence -p 'test_*.py'
@@ -18,10 +10,22 @@ bash scripts/intelligence/test_profile.sh
 python scripts/intelligence/benchmark_output.py
 ```
 
-Preserved: legacy neptune.py/SQLite history, native sessions, existing runtimes and repairs, Herdr/clipboard/navigation configuration, optional task-fit workers, worktree isolation and recovery evidence. No new agent framework, API service, daemon, credentials, or billing was introduced.
+## What the checks cover
 
-Not established: live sidebar naming, native permission behavior and actual worker completion delivery in a genuine Herdr session; actual model adherence to a brief; subscription allowance savings. Existing running CLIs retain their launch settings; open a new CLI to load updated defaults. Hook changes may need legitimate native trust review; stored trust hashes were not changed.
+- Python tests cover the legacy task database, worker selection, output retrieval, timeouts and error handling.
+- Node tests simulate CLI naming, Grok compatibility, session registration, worker reports and inactive hooks.
+- The shell tests use stub CLIs to check launch flags and resume arguments. The PowerShell suite also checks folder history and archiving.
+- The benchmark uses a mocked launch and a fixed transcript. It measures output size and helper calls. It cannot establish changes in subscription allowance.
 
-FirstMate live integration is unavailable on this host: no configured FM_HOME or supported Ubuntu backend was found. No replacement ledger or OS workaround was introduced. Its task ownership is documented for supported installations.
+## Custom Herdr build
 
-For a controlled live comparison, use disposable equivalent task copies, the same main model/effort and acceptance checks, and the same worker policy. Record all worker/main usage and retries, success/quality, elapsed time, and native rate-limit snapshots. Exclude unrelated activity where possible; report incomplete or aggregate quota evidence as inconclusive. Do not infer subscription savings from output bytes or summed token counts alone. Live tests must run inside genuine Herdr; never synthesize pane context.
+The terminal source lives on [neptune/terminal-motion](https://github.com/BasKitana/neptune/tree/neptune/terminal-motion). In a separate checkout of the [pinned revision](../config/herdr-ui-revision), run `cargo test --locked --lib` for the terminal library and `cargo test --locked --bin herdr` for the application. Add `--offline` if the dependencies are cached.
+
+On Windows at `0423d0b4`, the library passed. The application run had 3,378 passes, 11 ignored tests and two failures. Recheck these before relying on tab drag behavior or API compatibility.
+
+- `tab_click_waits_for_release_and_drag_reorders_by_stable_id`
+- `advertised_client_shell_method_shapes_stay_at_the_v1_contract`
+
+## Live checks
+
+Use a genuine Herdr session for sidebar naming, mouse actions, native permissions, session restoration and worker delivery. Never synthesize pane IDs for live commands. Follow the [startup checks](../START-HERE.md#verify-the-setup) and [Windows mouse checks](WINDOWS-MOUSE-FIX.md) where relevant. Verify FirstMate separately on hosts where it is installed.
