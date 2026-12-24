@@ -18,8 +18,24 @@ p{color:#b2c3dc;max-width:52ch}small{font:13px monospace;color:#75e4ce;letter-sp
 #install{border-top:1px solid #ffffff21;padding:40px 0}#install p{max-width:80ch;font-size:15px}button{font:inherit;font-size:15px;padding:8px 14px}button[aria-selected=false]{background:transparent;color:#bed1ed}
 pre{padding:20px;background:#030813;border:1px solid #28425f;border-radius:10px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;color:#b2f4e2}footer{border-top:1px solid #ffffff21;color:#aabfd9}
 @media(max-width:780px){.hero{grid-template-columns:1fr;gap:35px}nav{padding:18px 0}footer{font-size:13px}}
+nav .brand{margin-right:auto}
+#commands{border-top:1px solid #ffffff21;padding:44px 0 56px}
+#commands h2{margin-top:8px}
+#commands p{max-width:68ch;margin:8px 0 18px}
+#commands code,kbd{font:.94em ui-monospace,Consolas,monospace;color:#b2f4e2;overflow-wrap:anywhere}
+kbd{display:inline-block;background:#16273e;border:1px solid #395370;border-bottom-width:2px;border-radius:5px;padding:1px 7px;color:#def1ff}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:0 5%;margin:30px 0 16px}
+.steps section{padding:22px 0 10px;border-top:1px solid #28425f;min-width:0}
+h3{font-size:21px;margin:0 0 10px;letter-spacing:-.02em}
+h3 small{margin-right:12px}
+#commands pre{margin:14px 0;font-size:17px}
+#commands details{border-top:1px solid #28425f;padding:18px 0}
+summary{font-weight:650;cursor:pointer;color:#96d9ff}
+dl{display:grid;grid-template-columns:auto 1fr;gap:12px 30px}
+dd{margin:0;color:#b2c3dc}
+@media(max-width:780px){.steps,dl{grid-template-columns:1fr}dl{gap:4px}dd{margin-bottom:10px}nav{gap:12px;font-size:14px}.brand{font-size:19px;gap:10px}#commands{padding:32px 0}}
 </style>
-<nav><span class="brand"><i class="planet"></i>Neptune</span><a href="https://github.com/BasKitana/neptune">GitHub ↗</a></nav>
+<nav><span class="brand"><i class="planet"></i>Neptune</span><a href="#commands">Commands</a><a href="https://github.com/BasKitana/neptune">GitHub ↗</a></nav>
 <main>
 <section class="hero"><div><small>OPEN SOURCE · DEVELOPER PREVIEW</small>
 <h1>One terminal for your coding agents.</h1>
@@ -32,7 +48,55 @@ pre{padding:20px;background:#030813;border:1px solid #28425f;border-radius:10px;
 <p>Choose your platform. Review the <a href="https://github.com/BasKitana/neptune/blob/main/docs/INSTALL.md">installer and requirements</a> before running the command. The preview uses unsigned builds and leaves your shell profiles alone.</p>
 <div class="row"><div id="systems"><button>Windows</button><button>Linux</button><button>macOS</button></div><button id="copy">Copy command</button></div>
 <pre id="command"></pre><small id="label"></small>
-<p>Open a new terminal, change to your project folder, and run <code>neptune doctor</code> followed by <code>neptune</code>. Start any installed agent when you need it.</p></section>
+</section>
+<section id="commands">
+<small>QUICK START</small>
+<h2>How to open Neptune</h2>
+<p>After installation, open a fresh PowerShell 7 window on Windows or a terminal on Linux or macOS. If you’re already in your project folder, type <code>neptune</code> and press Enter.</p>
+<div class="steps">
+<section>
+<h3><small>01</small>Open your project</h3>
+<p>Use <code>cd</code> to change folders. Replace the example path with your project’s location. Run each line separately.</p>
+<pre><code><span id="folder">cd "$HOME/Projects/my-app"</span>
+neptune</code></pre>
+<p>Prefer WezTerm? If it’s installed, use <code>neptune --wezterm</code> in place of the second line.</p>
+</section>
+<section>
+<h3><small>02</small>Split the terminal</h3>
+<p>Click <strong>+</strong> to open a second tab. Drag it to an edge and release over <strong>Split</strong>. Drop it over <strong>Join tabs</strong> to group the terminals again.</p>
+<p>For keyboard shortcuts, press <kbd>Ctrl+B</kbd>, release both keys, then press one key below.</p>
+<dl>
+<dt><kbd>v</kbd></dt><dd>Open a shell side by side.</dd>
+<dt><kbd>-</kbd></dt><dd>Stack two shells vertically.</dd>
+<dt><kbd>?</kbd></dt><dd>Show all shortcuts.</dd>
+</dl>
+</section>
+<section>
+<h3><small>03</small>Start a coding agent</h3>
+<p>Click a pane, type <code>codex</code> or <code>claude</code>, and press Enter. You can run one in each pane. Install and sign in to each tool separately, or just use the shell.</p>
+<p>To reopen a saved chat, run <code>codex resume</code> or <code>claude --resume</code>.</p>
+</section>
+<section>
+<h3><small>04</small>Leave and come back</h3>
+<p>Press <kbd>Ctrl+B</kbd>, release, then press <kbd>q</kbd> to detach and leave the workspace running.</p>
+<p>To reconnect, open a fresh terminal, return to the same project folder, and run <code>neptune</code> again. A different folder opens a separate workspace.</p>
+</section>
+</div>
+<details open><summary>More preview commands</summary>
+<p>Run these in a regular terminal outside Neptune.</p>
+<dl>
+<dt><code>neptune doctor</code></dt><dd>Check the bundled terminal engine and validate its settings.</dd>
+<dt><code>neptune agents</code></dt><dd>See whether your shell can find Codex, Claude, Grok and WezTerm.</dd>
+<dt><code>neptune config</code></dt><dd>Create a personal settings file if needed and print its location.</dd>
+<dt><code>neptune --version</code></dt><dd>Show which version of the launcher you’re using.</dd>
+<dt><code>neptune --help</code></dt><dd>List the available launcher options.</dd>
+</dl></details>
+<details><summary>What if Neptune won’t open or looks different?</summary>
+<p>If the command isn’t found, open a new terminal after installation and check the <a href="https://github.com/BasKitana/neptune/blob/main/docs/INSTALL.md">installation guide</a>. If you see “Already inside Herdr”, detach first or start from a separate terminal.</p>
+<p>If <code>neptune --version</code> prints <code>NEPTUNE v2</code>, you’re using a manual shell profile. It has different commands and sessions. See <a href="https://github.com/BasKitana/neptune/blob/main/docs/COMMANDS.md#which-launcher-is-running">which launcher is running</a>.</p>
+</details>
+<a href="https://github.com/BasKitana/neptune/blob/main/docs/COMMANDS.md">Full command and shortcut guide ↗</a>
+</section>
 </main>
 <footer><span>Neptune · Apache 2.0</span><a href="https://github.com/BasKitana/neptune/blob/main/docs/INSTALL.md">Installation guide</a><a href="https://github.com/BasKitana/neptune/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/BasKitana/neptune/blob/main/CONTRIBUTING.md">Contribute</a></footer>
 <script>
@@ -42,6 +106,7 @@ const labels=['WINDOWS X64 · POWERSHELL 7','LINUX X64 / ARM64 · BASH','APPLE S
 const buttons=document.querySelectorAll('#systems button'), output=document.querySelector('#command'), copy=document.querySelector('#copy');
 buttons.forEach((button,i)=>button.onclick=()=>{
   buttons.forEach(b=>b.setAttribute('aria-selected',b===button));
+  document.querySelector('#folder').textContent=i===0?'cd "$HOME/Documents/Projects/my-app"':'cd "$HOME/Projects/my-app"';
   output.textContent=commands[i];document.querySelector('#label').textContent=labels[i];copy.textContent='Copy command';
 });
 buttons[/Mac/.test(navigator.platform)?2:/Linux/.test(navigator.platform)?1:0].click();
