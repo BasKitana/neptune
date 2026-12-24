@@ -1,5 +1,7 @@
 # Optional visible workers
 
+The portable preview does not install these helpers. Follow [agent integration](../../../START-HERE.md#agent-integration) for manual setup.
+
 Run pane and worker operations through `herdr_agents.py` inside a genuine inherited Herdr pane. The standalone `doctor` subcommand checks the local runtime without a pane. Use `--repair` only when a repair is intended. Never fabricate context from a desktop chat. Ordinary work can always proceed directly. Use FirstMate's installed instructions for FirstMate-owned tasks; retain its IDs, inboxes, and worktree ownership.
 
 Use `name "Research Assistant"` to label your own pane. Worker commands include `spawn ROLE --task TASK --cwd EXISTING_WORKTREE --complexity simple|bounded|complex|sensitive`, `inspect NAME [--file RELATIVE_PATH] [--transcript] [--offset N] [--limit N]`, `send NAME --task TASK`, `interrupt NAME`, `doctor [--repair]`.

@@ -4,4 +4,4 @@
 
 The main branch does not bundle WezTerm, Codex, Claude, FirstMate, Ollama, model weights, third-party skills, executables or package caches. [sources.json](sources.json) identifies upstream installation sources; each upstream project retains its own license and notices. Install and inspect upstream packages from their publishers on the destination.
 
-Preview packages include the modified Herdr engine. Windows packages also include Microsoft ConPTY with its license and notices. See the licenses directory in each package.
+Preview packages include the modified Herdr engine built from the release source. The [Ubuntu launcher](scripts/launch-neptune.sh) separately builds the pinned revision. Windows packages also include Microsoft ConPTY with its license and notices. See the licenses directory in each package.

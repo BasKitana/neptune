@@ -7,7 +7,7 @@ python "$HOME/.local/share/neptune/local_tools.py" check --timeout 120 -- node t
 python "$HOME/.local/share/neptune/local_tools.py" details "<details_path>" --field stderr --offset 0 --limit 2000
 ```
 
-The supplied profiles do not define `neptune check` or `neptune details`. Use those shortcuts only if your installed profile supports them. The helper defaults to a 120-second timeout.
+The portable launcher and supplied profiles do not define `neptune check` or `neptune details`. Use those shortcuts only if your installed profile supports them. The helper defaults to a 120-second timeout.
 
 - `check --cwd <directory> -- <executable> <arguments...>`: runs once without shell interpolation; returns exit code, timeout state, bounded stdout/stderr tails, and details_path. A failed check also exits nonzero. Full output stays in a local JSON file.
 - `details <details_path> --field stdout --offset 0 --limit 2000`: retrieves a page. Omit field for a saved worker event. Follow next_offset; shortened explicitly indicates omissions. Limit is 1..12000 characters. To inspect stderr, use `--field stderr`.

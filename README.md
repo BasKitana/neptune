@@ -1,10 +1,12 @@
-# neptune
+# Neptune
 
 Neptune opens a terminal workspace for each project. Use your existing terminal or **WezTerm**. The bundled **Herdr** engine runs inside it and manages sessions, panes, tabs, and the sidebar. Start **Codex** or **Claude** in any pane when you want an agent.
 
 https://github.com/user-attachments/assets/d5c784b8-04d3-4d73-aa74-0bc1867571bc
 
-[Watch the 57-second showcase](assets/neptune-showcase.mp4) · [Watch with captions](https://baskitana.github.io/neptune/)
+[Watch with English captions](https://baskitana.github.io/neptune/#walkthrough)
+
+The walkthrough shows the current source build. The **v0.1.0 preview** predates the right-side split and sidebar sizing fixes. See the [changelog](CHANGELOG.md) for the differences.
 
 ## Install the developer preview
 
@@ -28,16 +30,16 @@ curl -fsSL https://raw.githubusercontent.com/BasKitana/neptune/v0.1.0/install.sh
 brew install baskitana/neptune/neptune
 ```
 
-Review the [PowerShell](install.ps1) and [Bash](install.sh) scripts before running remote code. No AI subscription is required to open a workspace. Run `neptune doctor` to verify the installation. The portable preview leaves your shell profiles and CLI permission settings alone.
+Review the [PowerShell](https://github.com/BasKitana/neptune/blob/v0.1.0/install.ps1) and [Bash](https://github.com/BasKitana/neptune/blob/v0.1.0/install.sh) scripts before running remote code. No AI subscription is required to open a workspace. Run `neptune doctor` to verify the installation. The portable preview leaves your shell profiles and CLI permission settings alone.
 
 ## Open a project
 
-Already configured? Open PowerShell 7 or Bash outside Herdr, change to your project folder, and run `neptune`. The launcher derives the Herdr session name from the folder path. Run it again from the same folder to reconnect to a running workspace.
+Open a fresh terminal outside Herdr, change to your project folder, and run `neptune`. With the preview, use `neptune --wezterm` to launch in WezTerm if it is installed. The launcher derives the Herdr session name from the folder path. Run it again from the same folder to reconnect to a running workspace.
 
 > The optional manual profiles default to full local tool access for Codex and Claude inside Neptune. See [permission settings](START-HERE.md#choose-permissions) before starting an agent.
 
 - Run `codex` or `claude` in a shell. To continue a conversation, use `codex resume` or `claude --resume`.
-- In the custom Herdr build, click **+** to open a shell. Drag a tab to a pane edge to split the view or onto a pane to group tabs.
+- In the custom Herdr build, click **+** to open a shell. Drag the new tab toward an edge and release when **Split** appears. Drop it on **Join tabs** to group terminals again.
 - Switch terminals in the sidebar. Use **×** to close a terminal tab.
 
 See [daily commands and keyboard shortcuts](docs/COMMANDS.md) for pane navigation, saved chats, and diagnostics.
@@ -68,11 +70,11 @@ Follow [START-HERE.md](START-HERE.md) for [Windows](START-HERE.md#windows) or [U
 | [terminal](terminal/) | Customized Herdr source and [Apache 2.0 license](terminal/LICENSE) |
 | [integrations](integrations/) | Codex and Claude hook templates |
 | [config](config/) | [Windows](config/windows/) and [Linux](config/linux/) profiles, WezTerm and Herdr settings |
-| [scripts](scripts/) | Ubuntu and WSL launcher |
-| [installers](installers/) | Pinned Herdr build and installation helper |
+| [scripts](scripts/) | Ubuntu and WSL launcher and updater entry point |
+| [installers](installers/) | Preview launcher, packaging tools and pinned Herdr updater |
 | [skills/neptune](skills/neptune/) | Agent instructions and runtime helpers |
 | [tests](tests/) | Regression tests and offline benchmark |
-| [docs](docs/) and [assets](assets/) | Guides and demo videos |
+| [docs](docs/) and [assets](assets/) | Guides, website and narrated walkthrough |
 
 The [Ubuntu launcher](scripts/launch-neptune.sh) uses a cached build of the [pinned revision](config/herdr-ui-revision). It fetches that revision from `origin` on a cache miss. Local edits under `terminal/` require a separate development build. The [Windows profile](config/windows/profile.ps1) resolves `herdr` from PATH. Keep any existing custom executable path when merging updates.
 

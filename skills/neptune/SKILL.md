@@ -5,6 +5,8 @@ description: Maintain NEPTUNE v2, optional visible delegation, compact local out
 
 # NEPTUNE v2
 
+The v2 instructions cover the optional manual profiles and helpers. The portable preview runs without these hooks.
+
 Read [integration boundaries](references/integration.md) when updating the setup. Use the existing launcher and native CLI sessions. Work directly by default; delegate only when useful. Never require an Orchestrator role or delegation gate. Do not change the main AI model/effort. Keep native permissions and explicit overrides authoritative.
 
 For local checks/log retrieval/usage evidence, see [local tools](references/local-tools.md). For optional visible workers, read [visible agents](references/visible-agents.md) and [model policy](references/worker-models.md) only when delegating. Workers require a genuine Herdr pane; desktop setup and offline verification do not. No new model/API service or summarizer is needed.

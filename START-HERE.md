@@ -1,6 +1,6 @@
 # Manual setup for Neptune
 
-For a prebuilt workspace, use the [preview installer](docs/INSTALL.md). The instructions below are for integrating the shell profiles by hand.
+For a prebuilt workspace, use the [preview installer](docs/INSTALL.md). The preview includes Herdr and needs no profile changes. Its version is `Neptune 0.1.0`. The manual profiles report `NEPTUNE v2` and can take precedence over the installed command. See [which launcher is running](docs/COMMANDS.md#which-launcher-is-running). The instructions below are for integrating the shell profiles by hand.
 
 Neptune uses an existing terminal and shell installation. Choose the instructions for the shell where you run your projects. For an update, back up your active configuration and merge only the changes you need. Keep your runtime paths, hooks, sign-ins, session history, worktrees, and recovery records.
 
@@ -24,6 +24,8 @@ Explicit CLI permission flags take precedence. See [Permissions and sessions](do
 
 ## Windows
 
+For the split previews in the [walkthrough](https://baskitana.github.io/neptune/#walkthrough), use a [current Neptune build of Herdr](CONTRIBUTING.md) and [enable split previews](docs/SETUP.md#mouse-input) before launching.
+
 1. In PowerShell 7, run `Get-Command herdr` and check which executable it resolves to. The [profile template](config/windows/profile.ps1) uses that command. Keep any existing custom Herdr path if you use Neptune’s tab and sidebar controls.
 2. Merge [herdr.toml](config/windows/herdr.toml) into `~/.config/herdr/config.toml`. Merge the [Windows WezTerm settings](config/windows/wezterm.lua) into your active WezTerm configuration if you want it to open Neptune automatically.
 3. Merge the profile template into `~/.config/neptune/profile.ps1`. Place [DirectoryNames.format.ps1xml](config/windows/DirectoryNames.format.ps1xml) beside it. Open the PowerShell startup file identified by `$PROFILE` and add the following line once.
@@ -43,7 +45,7 @@ source "$HOME/.config/neptune/environment.bash"
 ```
 
 2. For an installed Herdr on PATH, run `neptune` from Bash. The [WSL WezTerm template](config/linux/wezterm.lua) expects a distribution named `Ubuntu` and an executable [launcher](config/linux/neptune) at `~/.local/bin/neptune`.
-3. For the custom tab interface, run `bash /absolute/path/to/neptune/scripts/launch-neptune.sh` from your project folder. Substitute the actual checkout path. The first launch builds the pinned Herdr revision using Rust, Zig 0.16.0, and Herdr’s build dependencies. See [how the updater selects a revision](docs/SETUP.md#keep-the-custom-terminal-ui-in-sync-on-ubuntu-or-wsl). Later launches reuse the cached build. After updating the checkout, reopen through this same launcher.
+3. For the pinned version of the custom tab interface, run `bash /absolute/path/to/neptune/scripts/launch-neptune.sh` from your project folder. Substitute the actual checkout path. The first launch builds the pinned Herdr revision using Rust, Zig 0.16.0, and Herdr’s build dependencies. See [how the updater selects a revision](docs/SETUP.md#keep-the-custom-terminal-ui-in-sync-on-ubuntu-or-wsl). Later launches reuse the cached build. The current pin predates the [right-side split fix](CHANGELOG.md#unreleased). After updating the checkout, reopen through this same launcher.
 
 ## Agent integration
 

@@ -2,7 +2,7 @@
 
 ## Platforms and checks
 
-List the commands you ran, results and anything you could not verify.
+Identify the launcher and version you tested (release, manual profile or source build). List the commands you ran, results and anything you could not verify.
 
 ## User impact
 

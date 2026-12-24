@@ -2,11 +2,13 @@
 
 The developer preview runs in your existing terminal. It bundles the customized Herdr engine. WezTerm and AI agents are optional. It leaves shell profiles, credentials, and agent settings alone. Your existing shell startup files still run.
 
+The [walkthrough](https://baskitana.github.io/neptune/#walkthrough) shows a newer source build. The [right-side drag and sidebar fixes](../CHANGELOG.md#unreleased) are absent from v0.1.0. See [split controls](COMMANDS.md#split-and-regroup-terminals) for keyboard alternatives.
+
 ## Get the preview
 
 Use the [release page](https://github.com/BasKitana/neptune/releases/tag/v0.1.0) to download an archive and compare its SHA-256 hash with `checksums.txt`. Extract the entire archive, keeping the launcher, engine, settings and notices together. Run `./neptune doctor` from the extracted folder. The builds are unsigned. Follow your device’s software policies.
 
-Alternatively, review the [PowerShell](../install.ps1) or [Bash](../install.sh) installer before running it. These commands execute the installer from the release tag. They verify the archive against the checksum file from the same release.
+Alternatively, review the [PowerShell](https://github.com/BasKitana/neptune/blob/v0.1.0/install.ps1) or [Bash](https://github.com/BasKitana/neptune/blob/v0.1.0/install.sh) installer before running it. These commands execute the installer from the release tag. They verify the archive against the checksum file from the same release.
 
 ### Windows x64 — PowerShell 7
 
@@ -34,9 +36,10 @@ The [Homebrew tap](https://github.com/BasKitana/homebrew-neptune) uses the relea
 
 ## First session
 
-From a project directory in a fresh terminal, run these commands.
+From a project directory in a fresh terminal, run these commands. If the version says `NEPTUNE v2`, [check which launcher is running](COMMANDS.md#which-launcher-is-running).
 
 ```sh
+neptune --version
 neptune doctor
 neptune agents
 neptune
@@ -55,4 +58,4 @@ These remove the managed command and archive its binaries under `~/.neptune/`. P
 
 ## Preview limits
 
-The installer does not configure AI integrations or change approval settings. The separate [profile templates](../START-HERE.md) include broader permissions and are intended for manual setup. The [known engine test failures](VERIFICATION.md#custom-herdr-build) concern tab dragging and API compatibility. Automated installation tests exercise the command line. They do not certify interactive mouse behavior on every platform.
+The installer does not configure AI integrations or change approval settings. The separate [profile templates](../START-HERE.md) include broader permissions and are intended for manual setup. The [historical engine test failures](VERIFICATION.md#custom-herdr-build) concern tab dragging and API compatibility. Automated installation tests exercise the command line. They do not certify interactive mouse behavior on every platform.

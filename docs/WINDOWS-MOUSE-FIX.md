@@ -1,5 +1,7 @@
 # Mouse movement types into PowerShell in WezTerm
 
+For a missing split highlight or a failed right-side drop, first check the [split controls](COMMANDS.md#split-and-regroup-terminals). This repair applies only when pointer movement inserts text into PowerShell.
+
 On native Windows, WezTerm 20240203-110809-5046fc22 can corrupt mouse reports in its bundled ConPTY runtime. Moving the pointer then inserts coordinates or garbage into a Herdr shell pane. Updating the matched Microsoft `conpty.dll` and `OpenConsole.exe` pair resolved this on the tested Neptune host.
 
 Keep `mouse_capture = true` under `[ui]` in Herdr's configuration. Use the normal Herdr mouse handler and WezTerm's default Win32 input encoding. Remove experimental mouse filters, `HERDR_WINDOWS_INPUT_PROBE` overrides, and automatic resize workarounds introduced while diagnosing this issue.
@@ -65,7 +67,7 @@ Close and reopen WezTerm through the updated shortcut to load the replacement ru
 
 Verify that moving the pointer across a plain PowerShell pane leaves the prompt clean, clicking the tab-bar plus creates a tab, and scrolling and dragging work. Shift + left-drag uses WezTerm's text selection when Herdr captures the mouse.
 
-Run `neptune doctor` in PowerShell 7 with the [diagnostic script](../skills/neptune/scripts/doctor.ps1) installed. Compare the running host path with your shortcut target. The [profile template](../config/windows/profile.ps1) also checks `%LOCALAPPDATA%/Programs/Neptune-WezTerm`, so the command on PATH may resolve to a different copy.
+With the manual profile, run `neptune doctor` in PowerShell 7 with the [diagnostic script](../skills/neptune/scripts/doctor.ps1) installed. Compare the running host path with your shortcut target. The [profile template](../config/windows/profile.ps1) also checks `%LOCALAPPDATA%/Programs/Neptune-WezTerm`, so the command on PATH may resolve to a different copy.
 
 ## Verification on the repaired Windows host
 

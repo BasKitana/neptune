@@ -1,6 +1,6 @@
 # Worker model policy
 
-This policy applies to specialists only. The user chooses the main AI model and effort; never change its configuration or active selection.
+This policy applies to specialists launched by the [worker helper](../scripts/herdr_agents.py). The portable launcher does not select a model. The user chooses the main AI model and effort; never change its configuration or active selection.
 
 ## Selection
 

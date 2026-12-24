@@ -4,4 +4,4 @@ Keep sensitive details out of public issues and pull requests. If the repository
 
 Include the affected revision, operating system and a description of the impact. Remove credentials, personal paths and conversation contents from logs.
 
-Review [launcher permissions](START-HERE.md#choose-permissions) before starting an agent. Use `NEPTUNE_FULL_ACCESS=0` to retain native permission defaults.
+The [portable preview](docs/INSTALL.md) leaves agent settings alone. If you use the optional shell profiles, review [launcher permissions](START-HERE.md#choose-permissions) before starting an agent. Use `NEPTUNE_FULL_ACCESS=0` to retain native permission defaults.

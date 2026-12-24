@@ -1,6 +1,6 @@
 # Neptune setup reference
 
-Start with the [platform instructions](../START-HERE.md). These templates assume an existing shell and terminal installation. Merge only the relevant settings and keep backups outside the checkout.
+For the [portable preview](INSTALL.md), run `neptune config` to create or locate `~/.neptune/config/herdr.toml`. The rest of this guide covers [manual profiles](../START-HERE.md). These templates assume an existing shell and terminal installation. Merge only the relevant settings and keep backups outside the checkout.
 
 ## Windows profile
 
@@ -9,6 +9,8 @@ On Windows, copy `config/windows/DirectoryNames.format.ps1xml` beside the merged
 In the PowerShell 7 executable used by WezTerm, use `$PROFILE` to locate the startup file, including when Documents is redirected to OneDrive. Add `. "$HOME/.config/neptune/profile.ps1"` to that file after merging the Neptune profile. Install `skills/neptune/scripts/doctor.ps1` in `~/.local/share/neptune/` for on-demand Windows diagnostics.
 
 ## Mouse input
+
+The preview and the pinned Ubuntu launcher set `NEPTUNE_SNAP_PREVIEW=1` automatically. When using a manual profile with Neptune’s customized Herdr, set `$env:NEPTUNE_SNAP_PREVIEW = '1'` in PowerShell or `export NEPTUNE_SNAP_PREVIEW=1` in Bash before starting the local client. The flag enables the split overlay on local endpoints. It cannot add the [newer split fixes](../CHANGELOG.md#unreleased) to an older binary.
 
 If the Neptune sidebar ignores clicks, set `mouse_capture = true` under `[ui]` in your active Herdr config. On Windows, the Neptune profile uses `~/.config/herdr/config.toml`. Choose **Reload config** in Herdr's global menu to apply the change to the open client. In WezTerm, hold Shift while dragging to select text with the terminal.
 
@@ -38,4 +40,4 @@ Prefer supported native usage/status evidence. local_tools.py can read explicit 
 
 ## Keep the custom terminal UI in sync on Ubuntu or WSL
 
-Point your existing Neptune shortcut at `bash /absolute/path/to/neptune/scripts/launch-neptune.sh` once. The updater fetches the pinned commit from the checkout’s `origin`. Verify that remote points to the Neptune repository. Then run `git pull --ff-only` in that checkout and reopen Neptune. On launch, the script builds and caches the Herdr revision pinned by the checkout if it is missing. Later launches reuse the cached binary. The updater needs Rust via rustup, Zig 0.16.0, and the Herdr build prerequisites on the first build. Existing Neptune settings and session files stay in their usual locations. This launcher is for Ubuntu/WSL. Native Windows builds use a different executable.
+Point your existing Neptune shortcut at `bash /absolute/path/to/neptune/scripts/launch-neptune.sh` once. The updater fetches the pinned commit from the checkout’s `origin`. Verify that remote points to the Neptune repository. Then run `git pull --ff-only` in that checkout and reopen Neptune. On launch, the script builds and caches the Herdr revision pinned by the checkout if it is missing. Later launches reuse the cached binary. The [pin](../config/herdr-ui-revision) selects a standalone Herdr commit. Updating the checkout alone does not rebuild changes under `terminal/`. The updater needs Rust via rustup, Zig 0.16.0, and the Herdr build prerequisites on the first build. Existing Neptune settings and session files stay in their usual locations. This launcher is for Ubuntu/WSL. Native Windows builds use a different executable.
