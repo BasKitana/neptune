@@ -859,6 +859,23 @@ mod tests {
     use super::*;
 
     #[test]
+    fn dock_right_in_second_pane_keeps_first_pane_intact() {
+        let (mut layout, left) = TileLayout::new();
+        let right = layout.split_focused(Direction::Horizontal);
+        let source = layout.split_focused(Direction::Horizontal);
+        assert!(layout.stack_pane(source, right));
+        let area = Rect::new(0, 0, 160, 32);
+        let before = layout.panes(area)[0].rect;
+        assert!(layout.dock_pane(source, right, crate::api::schema::PaneDirection::Right));
+        let panes = layout.panes(area);
+        assert_eq!(panes[0].id, left);
+        assert_eq!(panes[0].rect, before);
+        assert_eq!(panes[1].id, right);
+        assert_eq!(panes[2].id, source);
+        assert!(panes[2].rect.x > panes[1].rect.x);
+    }
+
+    #[test]
     fn dock_extracts_active_and_hidden_members_without_changing_ids() {
         use crate::api::schema::PaneDirection::*;
         for edge in [Left, Right, Up, Down] {

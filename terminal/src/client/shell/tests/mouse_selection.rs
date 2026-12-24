@@ -1230,3 +1230,59 @@ fn context_menu_keyboard_and_outside_click_are_client_owned() {
     assert!(outside.repaint);
     assert!(state.overlay.is_none());
 }
+
+#[test]
+#[ignore = "requires NEPTUNE_SNAP_PREVIEW=1"]
+fn neptune_drag_right_emits_dock_for_active_and_inactive_tab() {
+    for source in ["pane_1", "pane_2"] {
+        let mut projected = snapshot();
+        let mut second = projected.panes[0].clone();
+        second.pane_id = "pane_2".into();
+        second.focused = false;
+        projected.panes.push(second);
+        projected
+            .pane_stacks
+            .insert("pane_1".into(), vec!["pane_1".into(), "pane_2".into()]);
+        let mut state = ClientShellState::new(ClientShellConfig::from_config(&Config::default()));
+        state.set_snapshot(Box::new(projected));
+        let mut frame = surface();
+        frame.panes[0].rect.width = 100;
+        frame.panes[0].rect.height = 20;
+        frame.panes[0].inner_rect = frame.panes[0].rect.clone();
+        state.set_pane_surface(frame);
+        state.compose(150, 30).unwrap();
+        let tab = state
+            .hits
+            .stack_tabs
+            .iter()
+            .find(|(_, id)| id == source)
+            .unwrap()
+            .0;
+        let pane = state.hits.panes[0].rect;
+        let mouse = |kind, column, row| {
+            vec![RawInputEvent::Mouse(MouseEvent {
+                kind,
+                column,
+                row,
+                modifiers: KeyModifiers::empty(),
+            })]
+        };
+        state.handle_raw_events(mouse(
+            MouseEventKind::Down(MouseButton::Left),
+            tab.x + 1,
+            tab.y,
+        ));
+        state.handle_raw_events(mouse(
+            MouseEventKind::Drag(MouseButton::Left),
+            pane.x + 75,
+            pane.y + 10,
+        ));
+        let up = state.handle_raw_events(mouse(
+            MouseEventKind::Up(MouseButton::Left),
+            pane.x + 75,
+            pane.y + 10,
+        ));
+        assert!(up.actions.iter().any(|action| matches!(action, ClientShellAction::Endpoint{request,..}
+            if matches!(&request.method,crate::api::schema::Method::PaneDock(p) if p.source_pane_id==source && p.edge==crate::api::schema::PaneDirection::Right))));
+    }
+}

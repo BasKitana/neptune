@@ -258,8 +258,7 @@ pub(super) fn render_shell(
     mut state: ShellRenderState<'_>,
 ) -> ShellHitMap {
     let mut hits = ShellHitMap::default();
-    let pane_tabs = state.active_endpoint_id == &ClientEndpointId::Local
-        && std::env::var_os("NEPTUNE_SNAP_PREVIEW").is_some_and(|v| v == "1");
+    let pane_tabs = super::snap::enabled_for(state.active_endpoint_id);
     let mut layout = layout;
     let project_tabs = snapshot
         .panes

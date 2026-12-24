@@ -450,7 +450,9 @@ impl ClientShellConfig {
         let sidebar_collapsed = self
             .preferences
             .sidebar_collapsed
-            .unwrap_or(self.sidebar_start_collapsed);
+            .unwrap_or(self.sidebar_start_collapsed)
+            // The initial local handshake must reserve the sidebar drawn by state.layout().
+            && !super::snap::enabled_for(&ClientEndpointId::Local);
         let (min_width, max_width) =
             crate::config::validated_sidebar_bounds(self.sidebar_min_width, self.sidebar_max_width)
                 .unwrap_or((18, 36));
@@ -541,6 +543,12 @@ mod tests {
         let initial = config.initial_surface_size(100, 30);
         let state = ClientShellState::new(config);
         assert_eq!(initial, state.surface_size(100, 30));
+        for cols in [125, 126, 160, 201] {
+            let initial = state.config.initial_surface_size(cols, 38);
+            let layout = state.layout(cols, 38);
+            assert_eq!(initial.cols + layout.sidebar.width, cols);
+            assert_eq!(initial, state.surface_size(cols, 38));
+        }
         std::fs::remove_file(path).expect("remove endpoint chrome");
     }
 

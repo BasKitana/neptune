@@ -83,10 +83,14 @@ impl SnapTarget {
     }
 }
 
+pub(super) fn enabled_for(endpoint: &ClientEndpointId) -> bool {
+    endpoint == &ClientEndpointId::Local
+        && std::env::var_os("NEPTUNE_SNAP_PREVIEW").is_some_and(|value| value == "1")
+}
+
 impl ClientShellState {
     pub(super) fn tab_snap_enabled(&self) -> bool {
-        self.active_endpoint_id == ClientEndpointId::Local
-            && std::env::var_os("NEPTUNE_SNAP_PREVIEW").is_some_and(|value| value == "1")
+        enabled_for(&self.active_endpoint_id)
     }
 
     pub(super) fn snap_target_at(
@@ -126,7 +130,7 @@ impl ClientShellState {
         {
             return None;
         }
-        let (edge, preview) = snap_region(hit.rect, point)?;
+        let (edge, preview) = snap_region(hit.rect, point, true)?;
         Some(SnapTarget {
             pane_id: hit.pane_id.clone(),
             edge,
@@ -166,13 +170,19 @@ impl ClientShellState {
     }
 }
 
-fn snap_region(area: Rect, point: (u16, u16)) -> Option<(PaneDirection, Rect)> {
+fn snap_region(area: Rect, point: (u16, u16), same_group: bool) -> Option<(PaneDirection, Rect)> {
     use PaneDirection::*;
     if !contains(area, point) {
         return None;
     }
     let (x, y) = point;
-    let horizontal_band = (area.width / 4).clamp(2, 12);
+    // A tab cannot join its own stack. Use both halves instead of a dead center.
+    // A different stack keeps its middle third as the join target.
+    let horizontal_band = if same_group {
+        area.width.div_ceil(2)
+    } else {
+        area.width / 3
+    };
     let vertical_band = (area.height / 4).clamp(1, 5);
     let (edge, _, _) = [
         (Left, x - area.x, horizontal_band),
@@ -277,26 +287,42 @@ mod tests {
     use super::*;
 
     #[test]
+    fn stacked_tab_splits_across_both_halves_including_nested_right_panes() {
+        use PaneDirection::*;
+        for area in [Rect::new(25, 1, 200, 32), Rect::new(125, 1, 101, 32)] {
+            let mid = area.x + area.width.div_ceil(2);
+            for x in area.x..area.right() {
+                let (edge, preview) = snap_region(area, (x, 16), true).unwrap();
+                assert_eq!(edge, if x < mid { Left } else { Right });
+                assert!(contains(preview, (x, 16)));
+            }
+            assert!(snap_region(area, (mid, 16), false).is_none());
+            assert_eq!(snap_region(area, (mid, 1), true).unwrap().0, Up);
+            assert_eq!(snap_region(area, (mid, 32), true).unwrap().0, Down);
+        }
+    }
+
+    #[test]
     fn snap_regions_match_odd_split_dimensions_and_ignore_center() {
         let area = Rect::new(10, 2, 51, 21);
         assert_eq!(
-            snap_region(area, (10, 12)),
+            snap_region(area, (10, 12), false),
             Some((PaneDirection::Left, Rect::new(10, 2, 26, 21)))
         );
         assert_eq!(
-            snap_region(area, (60, 12)),
+            snap_region(area, (60, 12), false),
             Some((PaneDirection::Right, Rect::new(36, 2, 25, 21)))
         );
         assert_eq!(
-            snap_region(area, (35, 2)),
+            snap_region(area, (35, 2), false),
             Some((PaneDirection::Up, Rect::new(10, 2, 51, 11)))
         );
         assert_eq!(
-            snap_region(area, (35, 22)),
+            snap_region(area, (35, 22), false),
             Some((PaneDirection::Down, Rect::new(10, 13, 51, 10)))
         );
-        assert!(snap_region(area, (35, 12)).is_none());
-        assert!(snap_region(Rect::new(0, 0, 8, 5), (0, 0)).is_none());
+        assert!(snap_region(area, (35, 12), false).is_none());
+        assert!(snap_region(Rect::new(0, 0, 8, 5), (0, 0), false).is_none());
     }
 }
 
@@ -381,7 +407,7 @@ impl ClientShellState {
         let split = if header {
             None
         } else {
-            snap_region(hit.rect, point)
+            snap_region(hit.rect, point, same_group)
         };
         if same_group && (split.is_none() || members.is_none_or(|ids| ids.len() < 2)) {
             return None;
