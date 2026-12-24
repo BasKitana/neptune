@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neptune · A terminal workspace for coding agents</title>
+<meta name="description" content="Open a workspace for each project. Run shells, Codex and Claude in the same terminal. Free and open source.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 16%,#132c53,transparent 55%),#070e1b;color:#edf5ff;font:17px/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(1120px,90%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav,footer{padding:26px 0;font-size:15px}nav{border-bottom:1px solid #ffffff21}a{color:#96d9ff;text-underline-offset:4px}nav a,footer a{text-decoration:none}a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:22px}.planet{position:relative;display:inline-block;width:30px;height:30px;border-radius:50%;background:linear-gradient(155deg,#a3ffff 8%,#407aff 56%,#282883)}
+.planet:before{content:"";position:absolute;inset:10px -8px;border:2px solid #afe5ff;border-top-color:transparent;border-radius:50%;transform:rotate(-28deg)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:clamp(44px,8vw,108px) 0}
+h1{font-size:clamp(44px,5.3vw,74px);line-height:1.04;letter-spacing:-.059em;margin:22px 0}h2{font-size:30px;letter-spacing:-.04em;margin:0 0 10px}
+p{color:#b2c3dc;max-width:52ch}small{font:13px monospace;color:#75e4ce;letter-spacing:.09em}
+.cta,button{display:inline-block;background:#90dfff;color:#061122;padding:12px 18px;border-radius:8px;font-weight:650;text-decoration:none;border:none;cursor:pointer}
+.cta{margin:12px 16px 0 0}video{width:100%;border-radius:12px;background:#091120;border:1px solid #ffffff36;box-shadow:0 22px 60px #0006}
+#install{border-top:1px solid #ffffff21;padding:40px 0}#install p{max-width:80ch;font-size:15px}button{font:inherit;font-size:15px;padding:8px 14px}button[aria-selected=false]{background:transparent;color:#bed1ed}
+pre{padding:20px;background:#030813;border:1px solid #28425f;border-radius:10px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;color:#b2f4e2}footer{border-top:1px solid #ffffff21;color:#aabfd9}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:35px}nav{padding:18px 0}footer{font-size:13px}}
+</style>
+<nav><span class="brand"><i class="planet"></i>Neptune</span><a href="https://github.com/BasKitana/neptune">GitHub ↗</a></nav>
+<main>
+<section class="hero"><div><small>OPEN SOURCE · DEVELOPER PREVIEW</small>
+<h1>One terminal for your coding agents.</h1>
+<p>Keep a shell beside Codex or Claude. Split panes, switch tabs, and reconnect to a workspace by opening its project folder.</p>
+<a class="cta" href="#install">Install Neptune ↓</a> <a href="https://github.com/BasKitana/neptune/releases">Downloads</a></div>
+<div><video controls playsinline preload="metadata" aria-label="Neptune walkthrough" src="https://raw.githubusercontent.com/BasKitana/neptune/main/assets/neptune-demo.mp4"></video>
+<p>Watch the workspace in action · Powered by Herdr</p></div></section>
+<section id="install"><h2>Start in your own terminal</h2>
+<p>Choose your platform. Review the <a href="https://github.com/BasKitana/neptune/blob/main/docs/INSTALL.md">installer and requirements</a> before running the command. The preview uses unsigned builds and leaves your shell profiles alone.</p>
+<div class="row"><div id="systems"><button>Windows</button><button>Linux</button><button>macOS</button></div><button id="copy">Copy command</button></div>
+<pre id="command"></pre><small id="label"></small>
+<p>Open a new terminal, change to your project folder, and run <code>neptune doctor</code> followed by <code>neptune</code>. Start any installed agent when you need it.</p></section>
+</main>
+<footer><span>Neptune · Apache 2.0</span><a href="https://github.com/BasKitana/neptune/blob/main/docs/INSTALL.md">Installation guide</a><a href="https://github.com/BasKitana/neptune/blob/main/CONTRIBUTING.md">Contribute</a></footer>
+<script>
+const base='https://raw.githubusercontent.com/BasKitana/neptune/v0.1.0/install.';
+const commands=['irm '+base+'ps1 | iex','curl -fsSL '+base+'sh | bash','curl -fsSL '+base+'sh | bash'];
+const labels=['WINDOWS X64 · POWERSHELL 7','LINUX X64 / ARM64 · BASH','APPLE SILICON · BASH'];
+const buttons=document.querySelectorAll('#systems button'), output=document.querySelector('#command'), copy=document.querySelector('#copy');
+buttons.forEach((button,i)=>button.onclick=()=>{
+  buttons.forEach(b=>b.setAttribute('aria-selected',b===button));
+  output.textContent=commands[i];document.querySelector('#label').textContent=labels[i];copy.textContent='Copy command';
+});
+buttons[/Mac/.test(navigator.platform)?2:/Linux/.test(navigator.platform)?1:0].click();
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(output.textContent);copy.textContent='Copied'}catch{copy.textContent='Select the text to copy'}};
+</script>
+</html>

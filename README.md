@@ -1,14 +1,18 @@
 # neptune
 
-Neptune opens a terminal workspace for each project. **WezTerm** provides the terminal window. **Herdr** runs inside it and manages sessions, panes, tabs, and the sidebar. Start **Codex** or **Claude** in any pane when you want an agent.
+Neptune opens a terminal workspace for each project. Use your existing terminal or **WezTerm**. The bundled **Herdr** engine runs inside it and manages sessions, panes, tabs, and the sidebar. Start **Codex** or **Claude** in any pane when you want an agent.
 
 [Watch the 57-second showcase](assets/neptune-showcase.mp4) · [Watch the narrated walkthrough](assets/neptune-demo.mp4)
+
+## Install the developer preview
+
+[Install Neptune](docs/INSTALL.md) on Windows x64, Linux x64 or ARM64, or Apple Silicon. No AI subscription is required to open a workspace. Run `neptune doctor` to verify the installation. The portable preview leaves your shell profiles and CLI permission settings alone.
 
 ## Open a project
 
 Already configured? Open PowerShell 7 or Bash outside Herdr, change to your project folder, and run `neptune`. The launcher derives the Herdr session name from the folder path. Run it again from the same folder to reconnect to a running workspace.
 
-> The supplied profiles default to full local tool access for Codex and Claude inside Neptune. See [permission settings](START-HERE.md#choose-permissions) before starting an agent.
+> The optional manual profiles default to full local tool access for Codex and Claude inside Neptune. See [permission settings](START-HERE.md#choose-permissions) before starting an agent.
 
 - Run `codex` or `claude` in a shell. To continue a conversation, use `codex resume` or `claude --resume`.
 - In the custom Herdr build, click **+** to open a shell. Drag a tab to a pane edge to split the view or onto a pane to group tabs.
@@ -16,7 +20,7 @@ Already configured? Open PowerShell 7 or Bash outside Herdr, change to your proj
 
 See [daily commands and keyboard shortcuts](docs/COMMANDS.md) for pane navigation, saved chats, and diagnostics.
 
-## Set up or update
+## Advanced setup from source
 
 This repository contains configuration templates, launchers, and agent hooks. Cloning it leaves your installed profiles unchanged.
 
@@ -60,3 +64,7 @@ node tests/test_hook_entry.cjs
 ```
 
 See [Contributing](CONTRIBUTING.md), [Verification](docs/VERIFICATION.md), and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## License
+
+[Apache 2.0](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for bundled components.

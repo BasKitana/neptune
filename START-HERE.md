@@ -1,4 +1,6 @@
-# Set up or update Neptune
+# Manual setup for Neptune
+
+For a prebuilt workspace, use the [preview installer](docs/INSTALL.md). The instructions below are for integrating the shell profiles by hand.
 
 Neptune uses an existing terminal and shell installation. Choose the instructions for the shell where you run your projects. For an update, back up your active configuration and merge only the changes you need. Keep your runtime paths, hooks, sign-ins, session history, worktrees, and recovery records.
 

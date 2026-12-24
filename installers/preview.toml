@@ -1,0 +1,12 @@
+onboarding = false
+[theme]
+name = "tokyo-night"
+[terminal]
+new_cwd = "follow"
+[session]
+resume_agents_on_restore = false
+[experimental]
+allow_nested = false
+[ui]
+copy_on_select = true
+mouse_capture = true

@@ -1,0 +1,77 @@
+name: Package and test preview
+on:
+  workflow_dispatch:
+    inputs:
+      engine_run:
+        description: Successful engine.yml run ID from main
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-22.04, platform: linux-x64}
+          - {os: ubuntu-24.04-arm, platform: linux-arm64}
+          - {os: macos-15, platform: macos-arm64}
+          - {os: windows-2022, platform: windows-x64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - name: Verify engine provenance
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.engine_run }}
+        run: |
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '[.head_repository.full_name, .path, .head_branch, .event] | join(" ")' | grep -Ex 'BasKitana/neptune .github/workflows/engine.yml main (push|workflow_dispatch)'
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.engine_run }}
+          name: engine-${{ matrix.platform }}
+          path: engine
+      - run: python3 installers/package.py ${{ matrix.platform }} 0.1.0
+        if: runner.os != 'Windows'
+      - run: bash tests/install.sh
+        if: runner.os != 'Windows'
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python installers/package.py windows-x64 0.1.0
+          if ($LASTEXITCODE) { exit 1 }
+          ./tests/install.ps1
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: preview-${{ matrix.platform }}
+          path: dist/neptune-*
+          if-no-files-found: error
+          retention-days: 5
+  draft:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          pattern: preview-*
+          merge-multiple: true
+          path: dist
+      - name: Create draft after all platforms pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum neptune-* > checksums.txt
+          test "$(wc -l < checksums.txt)" = 4
+          gh release create v0.1.0 --repo "$GITHUB_REPOSITORY" --draft --prerelease --target "$GITHUB_SHA" --title "Neptune 0.1.0 · Developer preview" --notes "Portable terminal workspace for Windows x64, Linux x64 and ARM64, and Apple Silicon. Extract the entire archive and run neptune doctor before launching. Unsigned builds. See the installation guide and known limitations in the repository." neptune-* checksums.txt

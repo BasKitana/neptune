@@ -13,3 +13,6 @@ credentials*
 backups/
 generated/
 local-settings.json
+
+/engine/
+/dist/
