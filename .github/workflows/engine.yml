@@ -1,0 +1,50 @@
+name: Build terminal engines
+on:
+  workflow_dispatch:
+  push:
+    paths: ['terminal/**', '.github/workflows/engine.yml']
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  engine:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-22.04, platform: linux-x64}
+          - {os: ubuntu-24.04-arm, platform: linux-arm64}
+          - {os: macos-15, platform: macos-arm64}
+          - {os: windows-2022, platform: windows-x64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    env:
+      LIBGHOSTTY_VT_SIMD: 'false'
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - uses: vercel-labs/setup-zig@83c1594f26b86da8a9a8ddd9b5ee5f3af0f96943
+        with:
+          version: 0.16.0
+      - name: Build locked engine
+        working-directory: terminal
+        run: cargo build --locked --release --bin herdr
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./terminal/scripts/package_windows_conpty.ps1 -HerdrExe terminal/target/release/herdr.exe -PackagePath "$env:RUNNER_TEMP/ConPTY.nupkg" -StageDir "$PWD/engine" -OutputPath "$env:RUNNER_TEMP/engine.zip"
+          ./engine/herdr.exe --version
+      - if: runner.os != 'Windows'
+        run: |
+          mkdir engine
+          cp terminal/target/release/herdr engine/
+          engine/herdr --version
+      - shell: bash
+        run: git rev-parse HEAD:terminal > engine/source-tree
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: engine-${{ matrix.platform }}
+          path: engine/
+          retention-days: 5
+          if-no-files-found: error
